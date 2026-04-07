@@ -154,9 +154,9 @@ body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var
   <h1 class="hero-name">Matt Jack</h1>
   <p class="hero-sub">Building things that make markets make sense</p>
   <div class="hero-badges">
-    <a href="/dashboard/" class="hero-badge badge-cyan">&#x1F4CA; Smart Money</a>
+    <a href="https://dashboard.mattjack.cloud" class="hero-badge badge-cyan">&#x1F4CA; Smart Money</a>
     <a href="/game/" class="hero-badge badge-green">&#x1F3AE; Trading Floor</a>
-    <a href="/teambot/" class="hero-badge badge-purple">&#x1F916; Team Bot</a>
+    <a href="https://teambot.mattjack.cloud" class="hero-badge badge-purple">&#x1F916; Team Bot</a>
   </div>
   <div class="hero-note">&#x1F916; Built using an AI project office</div>
 </div>
@@ -177,7 +177,7 @@ body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var
   <div class="project-grid">
 
     <!-- Smart Money Follows -->
-    <a href="/dashboard/" class="project-card reveal">
+    <a href="https://dashboard.mattjack.cloud" class="project-card reveal">
       <div class="project-visual visual-money">
         <div class="money-preview"><div class="money-screen">
           <div class="money-header">&#x1F4E1; Smart Money Signals</div>
@@ -218,7 +218,7 @@ body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var
     </a>
 
     <!-- Project Team Bot v3 -->
-    <a href="/teambot/" class="project-card reveal">
+    <a href="https://teambot.mattjack.cloud" class="project-card reveal">
       <div class="project-visual visual-teambot">
         <div class="teambot-preview"><div class="teambot-screen">
           <div class="teambot-header">&#x1F916; 5-Agent Pipeline</div>
