@@ -90,7 +90,7 @@ body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var
 <h1 class="hero-name">Matt Jack</h1>
 <p class="hero-sub">Building things that make markets make sense</p>
 <div class="hero-badges" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp 1s ease forwards .8s">
-<a href="http://76.13.20.82:3001" target="_blank" style="padding:10px 20px;background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.25);border-radius:10px;color:var(--cyan);font-weight:600;font-size:14px;text-decoration:none;transition:all .2s;letter-spacing:.02em" onmouseover="this.style.background='rgba(6,182,212,.2)';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='rgba(6,182,212,.1)';this.style.transform='translateY(0)'">&#x1F4CA; Smart Money Follows</a>
+<a href="/dashboard" style="padding:10px 20px;background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.25);border-radius:10px;color:var(--cyan);font-weight:600;font-size:14px;text-decoration:none;transition:all .2s;letter-spacing:.02em" onmouseover="this.style.background='rgba(6,182,212,.2)';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='rgba(6,182,212,.1)';this.style.transform='translateY(0)'">&#x1F4CA; Smart Money Follows</a>
 <a href="/game/" style="padding:10px 20px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);border-radius:10px;color:var(--green-b);font-weight:600;font-size:14px;text-decoration:none;transition:all .2s;letter-spacing:.02em" onmouseover="this.style.background='rgba(16,185,129,.2)';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='rgba(16,185,129,.1)';this.style.transform='translateY(0)'">&#x1F3AE; The Trading Floor</a>
 </div>
 <div style="margin-top:20px;opacity:0;animation:fadeUp 1s ease forwards 1s">
@@ -124,7 +124,7 @@ body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var
 <div class="project-link">Play now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
 </div>
 </a>
-<a href="http://76.13.20.82:3001" class="project-card reveal" target="_blank">
+<a href="/dashboard" class="project-card reveal">
 <div class="project-visual visual-money"><div class="money-preview"><div class="money-screen">
 <div class="money-header">&#x1F4E1; Smart Money Signals</div>
 <div class="money-tokens">
