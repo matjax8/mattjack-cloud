@@ -1,0 +1,28 @@
+CREATE DATABASE IF NOT EXISTS photo_library CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE photo_library;
+
+CREATE TABLE IF NOT EXISTS albums (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS photos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    album_id INT NOT NULL,
+    filename VARCHAR(255) NOT NULL,
+    original_name VARCHAR(255) NOT NULL,
+    caption VARCHAR(500) DEFAULT '',
+    width INT DEFAULT 0,
+    height INT DEFAULT 0,
+    file_size INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (album_id) REFERENCES albums(id) ON DELETE CASCADE
+);
+
+INSERT IGNORE INTO albums (id, name) VALUES (1, 'Family Photos');
+
+CREATE USER IF NOT EXISTS 'photolibrary'@'localhost' IDENTIFIED BY 'ph0t0lib2026!';
+GRANT ALL PRIVILEGES ON photo_library.* TO 'photolibrary'@'localhost';
+FLUSH PRIVILEGES;

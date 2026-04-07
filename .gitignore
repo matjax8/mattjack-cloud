@@ -1,0 +1,15 @@
+# Credentials - never commit these
+api/db.php
+photos/config.php
+
+# User-uploaded content
+photos/uploads/
+photos/thumbnails/
+photos/enhanced/
+photos/stylised/
+photos/gallery_files/
+photos/gallery_thumbs/
+
+# System
+.DS_Store
+*.log

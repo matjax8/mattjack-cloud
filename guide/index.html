@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The SIG Crash Course — Comprehensive Interview Preparation Guide</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&family=Merriweather:wght@300;400;700;900&display=swap');
+
+        :root {
+            --bg: #0f1117;
+            --surface: #1a1d27;
+            --surface2: #222633;
+            --border: #2a2e3d;
+            --text: #e4e7ef;
+            --dim: #8b8fa3;
+            --accent: #6366f1;
+            --accent2: #818cf8;
+            --green: #22c55e;
+            --red: #ef4444;
+            --gold: #f59e0b;
+            --cyan: #06b6d4;
+            --pink: #ec4899;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 17px;
+        }
+
+        /* NAV */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 17, 23, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-brand {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--accent2);
+            text-decoration: none;
+        }
+        .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+        .nav-links a {
+            color: var(--dim);
+            text-decoration: none;
+            font-size: 0.78rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        .nav-links a:hover { color: var(--text); background: var(--surface); }
+
+        /* SIDEBAR TOC (desktop) */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 52px;
+            width: 280px;
+            height: calc(100vh - 52px);
+            overflow-y: auto;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 24px 16px;
+            z-index: 50;
+        }
+        .sidebar h3 {
+            font-size: 0.7rem;
+            color: var(--dim);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 12px;
+            margin-top: 20px;
+        }
+        .sidebar h3:first-child { margin-top: 0; }
+        .sidebar a {
+            display: block;
+            color: var(--dim);
+            text-decoration: none;
+            font-size: 0.82rem;
+            padding: 5px 10px;
+            border-radius: 6px;
+            margin-bottom: 2px;
+            transition: all 0.2s;
+            line-height: 1.4;
+        }
+        .sidebar a:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+        .sidebar a.chapter-link { color: var(--accent2); font-weight: 600; font-size: 0.85rem; }
+
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: 280px;
+            padding: 80px 48px 80px;
+            max-width: 900px;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; padding: 70px 20px 60px; }
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 4rem 0 3rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 3rem;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+        }
+        .hero h1 {
+            font-family: 'Merriweather', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        .hero .subtitle {
+            font-size: 1.1rem;
+            color: var(--dim);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        .hero .meta {
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            color: var(--dim);
+        }
+
+        /* CHAPTERS */
+        .chapter {
+            margin-bottom: 4rem;
+            scroll-margin-top: 80px;
+        }
+        .chapter-header {
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 12px;
+            margin-bottom: 2rem;
+        }
+        .chapter-num {
+            font-size: 0.75rem;
+            color: var(--accent2);
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .chapter h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        /* SECTIONS */
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-top: 2.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--text);
+            scroll-margin-top: 80px;
+        }
+        h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-top: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent2);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        /* CALLOUT BOXES */
+        .callout {
+            background: var(--surface);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+            padding: 16px 20px;
+            margin: 1.5rem 0;
+        }
+        .callout.green { border-left-color: var(--green); }
+        .callout.gold { border-left-color: var(--gold); }
+        .callout.red { border-left-color: var(--red); }
+        .callout.cyan { border-left-color: var(--cyan); }
+        .callout.pink { border-left-color: var(--pink); }
+        .callout-title {
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+        }
+        .callout.green .callout-title { color: var(--green); }
+        .callout.gold .callout-title { color: var(--gold); }
+        .callout.red .callout-title { color: var(--red); }
+        .callout.cyan .callout-title { color: var(--cyan); }
+        .callout.pink .callout-title { color: var(--pink); }
+        .callout p:last-child { margin-bottom: 0; }
+
+        /* FORMULA */
+        .formula {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 1.2rem 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            text-align: center;
+            color: var(--cyan);
+            overflow-x: auto;
+        }
+
+        /* LISTS */
+        ul, ol {
+            margin: 0.8rem 0 1.2rem 1.5rem;
+        }
+        li { margin-bottom: 0.5rem; }
+
+        /* TABLES */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+        th {
+            background: var(--surface2);
+            color: var(--accent2);
+            font-weight: 600;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 2px solid var(--border);
+        }
+        td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+        tr:hover td { background: rgba(255,255,255,0.02); }
+
+        /* CRIB NOTES */
+        .crib-notes {
+            background: var(--surface2);
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 2rem 0 3rem;
+        }
+        .crib-notes h4 {
+            color: var(--gold);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 12px;
+            margin-top: 0;
+        }
+        .crib-notes ul { margin-left: 1.2rem; }
+        .crib-notes li {
+            font-size: 0.92rem;
+            margin-bottom: 6px;
+        }
+
+        /* CONNECTIVE TISSUE */
+        .connection {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(6, 182, 212, 0.08));
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 2rem 0;
+        }
+        .connection-title {
+            font-size: 0.78rem;
+            color: var(--cyan);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 8px;
+        }
+
+        /* REFERENCES */
+        .references {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 2rem 0;
+        }
+        .references h4 {
+            color: var(--dim);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 10px;
+            margin-top: 0;
+        }
+        .references li {
+            font-size: 0.85rem;
+            color: var(--dim);
+        }
+        .references em { color: var(--accent2); font-style: normal; }
+
+        strong { color: var(--text); }
+        em { color: var(--accent2); font-style: italic; }
+        code {
+            background: var(--surface2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.88em;
+            color: var(--cyan);
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 3rem 0;
+        }
+
+        /* PRINT */
+        @media print {
+            .sidebar, .top-nav { display: none; }
+            .main-content { margin: 0; padding: 20px; max-width: 100%; }
+            body { background: white; color: #1a1a1a; font-size: 11pt; }
+            .callout, .crib-notes, .connection, .formula, .references { border: 1px solid #ccc; background: #f9f9f9; }
+            h2, h3, h4 { color: #1a1a1a; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="top-nav">
+    <a href="/" class="nav-brand">← mattjack.cloud</a>
+    <div class="nav-links">
+        <a href="#ch1">Options</a>
+        <a href="#ch2">HFT & Tech</a>
+        <a href="#ch3">Game Theory</a>
+        <a href="#ch4">Cross-Team</a>
+        <a href="#ch5">Life at SIG</a>
+        <a href="/game/">🎮 Play Game</a>
+    </div>
+</nav>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <h3>Chapter 1</h3>
+    <a class="chapter-link" href="#ch1">Options Trading</a>
+    <a href="#ch1-fundamentals">The Fundamentals</a>
+    <a href="#ch1-greeks">The Greeks</a>
+    <a href="#ch1-pricing">Pricing Models</a>
+    <a href="#ch1-volatility">Volatility Deep Dive</a>
+    <a href="#ch1-strategies">Key Strategies</a>
+    <a href="#ch1-market-making">Market Making</a>
+    <a href="#ch1-crib">Crib Notes</a>
+
+    <h3>Chapter 2</h3>
+    <a class="chapter-link" href="#ch2">HFT & High-Speed Computing</a>
+    <a href="#ch2-what">What is HFT?</a>
+    <a href="#ch2-infrastructure">Infrastructure</a>
+    <a href="#ch2-microstructure">Market Microstructure</a>
+    <a href="#ch2-latency">The Latency Arms Race</a>
+    <a href="#ch2-software">Software Engineering</a>
+    <a href="#ch2-crib">Crib Notes</a>
+
+    <h3>Chapter 3</h3>
+    <a class="chapter-link" href="#ch3">Game Theory & Decision Science</a>
+    <a href="#ch3-foundations">Foundations</a>
+    <a href="#ch3-ev">Expected Value</a>
+    <a href="#ch3-poker">Poker & Trading</a>
+    <a href="#ch3-bayesian">Bayesian Thinking</a>
+    <a href="#ch3-risk">Risk & Kelly</a>
+    <a href="#ch3-crib">Crib Notes</a>
+
+    <h3>Chapter 4</h3>
+    <a class="chapter-link" href="#ch4">Working Across Specialised Teams</a>
+    <a href="#ch4-structure">Team Structures</a>
+    <a href="#ch4-communication">Communication</a>
+    <a href="#ch4-conflict">Productive Conflict</a>
+    <a href="#ch4-crib">Crib Notes</a>
+
+    <h3>Chapter 5</h3>
+    <a class="chapter-link" href="#ch5">Life at SIG</a>
+    <a href="#ch5-history">Origins</a>
+    <a href="#ch5-culture">Culture</a>
+    <a href="#ch5-interview">The Interview</a>
+    <a href="#ch5-values">Values</a>
+    <a href="#ch5-crib">Crib Notes</a>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-badge">Interview Preparation Guide</div>
+    <h1>The SIG Crash Course</h1>
+    <p class="subtitle">A comprehensive guide to options, high-frequency trading, game theory, cross-team dynamics, and life at Susquehanna International Group — the connective tissue between five disciplines that share a single DNA.</p>
+    <p class="meta">Prepared for MJ · March 2026 · ~25,000 words</p>
+</div>
+
+<!-- =========================================== -->
+<!-- CHAPTER 1: OPTIONS TRADING -->
+<!-- =========================================== -->
+<div class="chapter" id="ch1">
+    <div class="chapter-header">
+        <div class="chapter-num">Chapter 1</div>
+        <h2>Options Trading: The Language of Risk</h2>
+    </div>
+
+    <p>Options are the beating heart of SIG. The firm was built on options market making, and it remains the foundation of everything they do. To understand SIG, you must first understand options — not just the mechanics, but the <em>philosophy</em> behind them. Options don't just let you bet on direction; they let you bet on <em>how much</em> something will move, <em>when</em> it will move, and the <em>uncertainty</em> itself.</p>
+
+    <h3 id="ch1-fundamentals">The Fundamentals: What Are Options?</h3>
+
+    <p>An option is a contract that gives the holder the <strong>right, but not the obligation</strong>, to buy or sell an underlying asset at a specified price (the <em>strike price</em>) on or before a specified date (the <em>expiration date</em>). For this right, the buyer pays a <em>premium</em> to the seller.</p>
+
+    <h4>Call Options</h4>
+    <p>A <strong>call option</strong> gives the holder the right to <strong>buy</strong> the underlying asset. You buy calls when you think the price will go up. If the stock is at $100 and you hold a $105 call, you profit if the stock goes above $105 (plus whatever premium you paid).</p>
+
+    <h4>Put Options</h4>
+    <p>A <strong>put option</strong> gives the holder the right to <strong>sell</strong> the underlying asset. You buy puts when you think the price will go down, or when you want insurance. If the stock is at $100 and you hold a $95 put, you can sell at $95 even if the stock falls to $50.</p>
+
+    <h4>The Anatomy of an Option</h4>
+    <table>
+        <tr><th>Component</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td><strong>Underlying</strong></td><td>The asset the option references</td><td>AAPL stock</td></tr>
+        <tr><td><strong>Strike Price</strong></td><td>The price at which you can buy/sell</td><td>$150</td></tr>
+        <tr><td><strong>Expiration</strong></td><td>When the option expires</td><td>March 21, 2026</td></tr>
+        <tr><td><strong>Premium</strong></td><td>The price you pay for the option</td><td>$3.50 per share</td></tr>
+        <tr><td><strong>Type</strong></td><td>Call or Put</td><td>Call</td></tr>
+        <tr><td><strong>Style</strong></td><td>American (exercise anytime) or European (exercise at expiry only)</td><td>American</td></tr>
+    </table>
+
+    <h4>Moneyness</h4>
+    <p>Moneyness describes the relationship between the strike price and the current stock price. It's the first thing a trader assesses:</p>
+    <ul>
+        <li><strong>In-the-money (ITM):</strong> The option has intrinsic value. For calls: stock price > strike. For puts: stock price < strike.</li>
+        <li><strong>At-the-money (ATM):</strong> Strike ≈ current price. These are the most actively traded.</li>
+        <li><strong>Out-of-the-money (OTM):</strong> No intrinsic value. For calls: stock price < strike. For puts: stock price > strike.</li>
+    </ul>
+
+    <h4>Intrinsic vs Extrinsic Value</h4>
+    <p>Every option's price (premium) decomposes into two parts:</p>
+    <div class="formula">Option Premium = Intrinsic Value + Extrinsic (Time) Value</div>
+    <p><strong>Intrinsic value</strong> is the amount by which the option is in-the-money. A $100 call when the stock is at $108 has $8 of intrinsic value. Intrinsic value can never be negative — if the option is OTM, intrinsic value is zero.</p>
+    <p><strong>Extrinsic value</strong> (often called time value) is everything else — the premium you pay for the <em>possibility</em> that the option might become more valuable before expiration. It represents time, volatility, and uncertainty. Extrinsic value always erodes to zero at expiration.</p>
+
+    <div class="callout green">
+        <div class="callout-title">💡 The SIG Insight</div>
+        <p>SIG's edge is largely in understanding and pricing <em>extrinsic value</em> more accurately than the market. If they believe the market is overpricing the uncertainty (implied volatility is too high), they sell options. If they believe the market is underpricing uncertainty, they buy. Every trade is a bet on whether the market's assessment of future uncertainty is correct.</p>
+    </div>
+
+    <h3 id="ch1-greeks">The Greeks: Measuring Risk in Every Dimension</h3>
+
+    <p>The "Greeks" are partial derivatives that measure how an option's price responds to changes in various factors. If options are the language of risk, the Greeks are its grammar. At SIG, traders don't just know the Greeks — they <em>think</em> in Greeks.</p>
+
+    <h4>Delta (Δ) — Directional Sensitivity</h4>
+    <div class="formula">Δ = ∂V / ∂S</div>
+    <p>Delta measures how much the option price changes for a $1 move in the underlying. A delta of 0.60 means the option gains approximately $0.60 for every $1 the stock rises.</p>
+    <ul>
+        <li><strong>Calls:</strong> Delta ranges from 0 to +1. Deep ITM calls approach 1; deep OTM calls approach 0.</li>
+        <li><strong>Puts:</strong> Delta ranges from -1 to 0. Deep ITM puts approach -1.</li>
+        <li><strong>ATM options:</strong> Delta ≈ ±0.50 (roughly a coin flip on whether they expire ITM).</li>
+        <li><strong>Practical use:</strong> Delta is also a rough proxy for the probability that an option expires ITM.</li>
+    </ul>
+
+    <h4>Gamma (Γ) — The Rate of Change of Delta</h4>
+    <div class="formula">Γ = ∂²V / ∂S² = ∂Δ / ∂S</div>
+    <p>Gamma tells you how much delta will change for a $1 move in the underlying. It's the <em>curvature</em> of the option's value with respect to the stock price.</p>
+    <ul>
+        <li>Gamma is <strong>highest for ATM options</strong> near expiration.</li>
+        <li>High gamma means your delta is unstable — small moves in the stock cause big changes in your directional exposure.</li>
+        <li><strong>Long gamma</strong> = you benefit from movement (long options). <strong>Short gamma</strong> = you benefit from stability (short options).</li>
+        <li>Gamma is always positive for long options (both calls and puts).</li>
+    </ul>
+
+    <div class="callout gold">
+        <div class="callout-title">⚡ Gamma & Market Making</div>
+        <p>Market makers at SIG are often long gamma — meaning they benefit from large moves. When they hold long gamma positions, they <strong>gamma scalp</strong>: as the stock moves up, they sell shares (because their delta has increased); as the stock moves down, they buy shares (delta decreased). This buy-low/sell-high cycle generates profit from volatility. It's one of the most fundamental market-making techniques.</p>
+    </div>
+
+    <h4>Theta (Θ) — Time Decay</h4>
+    <div class="formula">Θ = ∂V / ∂t</div>
+    <p>Theta measures how much value an option loses per day from the passage of time alone (all else equal). Time is the enemy of option buyers and the friend of option sellers.</p>
+    <ul>
+        <li>Theta is <strong>always negative for long options</strong> — they lose value every day.</li>
+        <li>Theta <strong>accelerates</strong> as expiration approaches. The last month is brutal; the last week is devastating.</li>
+        <li>ATM options have the highest theta. Deep ITM/OTM options have less time value to lose.</li>
+        <li>Theta and gamma are inversely related: <strong>you can't have long gamma without paying theta, and you can't collect theta without being short gamma.</strong> This is a fundamental law of options.</li>
+    </ul>
+
+    <h4>Vega (ν) — Volatility Sensitivity</h4>
+    <div class="formula">ν = ∂V / ∂σ</div>
+    <p>Vega measures how much the option price changes for a 1% change in <em>implied volatility</em>. This is perhaps the most important Greek at SIG, because SIG is fundamentally in the business of trading volatility.</p>
+    <ul>
+        <li>All options (long calls and long puts) have <strong>positive vega</strong> — they gain value when IV rises.</li>
+        <li>Longer-dated options have higher vega — there's more time for volatility to matter.</li>
+        <li>ATM options have the highest vega for a given expiration.</li>
+        <li>When you "buy volatility," you're buying options (positive vega). When you "sell volatility," you're selling options (negative vega).</li>
+    </ul>
+
+    <h4>Rho (ρ) — Interest Rate Sensitivity</h4>
+    <div class="formula">ρ = ∂V / ∂r</div>
+    <p>Rho measures sensitivity to interest rate changes. It's usually the least important Greek for short-dated options, but matters for LEAPS (long-term options) and in environments of rapid rate changes.</p>
+
+    <h4>Second-Order Greeks</h4>
+    <p>Professional traders also monitor higher-order Greeks:</p>
+    <table>
+        <tr><th>Greek</th><th>What It Measures</th><th>Why It Matters</th></tr>
+        <tr><td><strong>Vanna</strong></td><td>∂Δ/∂σ or ∂ν/∂S — How delta changes with volatility</td><td>Critical for managing hedges when volatility shifts</td></tr>
+        <tr><td><strong>Volga (Vomma)</strong></td><td>∂²V/∂σ² — Rate of change of vega</td><td>Important for convexity of volatility exposure</td></tr>
+        <tr><td><strong>Charm</strong></td><td>∂Δ/∂t — How delta changes with time</td><td>Affects how you hedge overnight</td></tr>
+        <tr><td><strong>Speed</strong></td><td>∂Γ/∂S — Rate of change of gamma</td><td>Matters for very large positions in fast markets</td></tr>
+    </table>
+
+    <div class="connection">
+        <div class="connection-title">🔗 Connective Tissue: Greeks ↔ Game Theory</div>
+        <p>The Greeks are essentially a <strong>sensitivity analysis</strong> of your position — the same mathematical technique used in game theory to understand how changing one variable affects outcomes. When a trader asks "what's my gamma?", they're asking the same type of question a game theorist asks: "how sensitive is my strategy to changes in the environment?" This shared DNA of sensitivity analysis runs through all quantitative decision making.</p>
+    </div>
+
+    <h3 id="ch1-pricing">Option Pricing Models</h3>
+
+    <h4>The Black-Scholes Model (1973)</h4>
+    <p>The Black-Scholes model, developed by Fischer Black, Myron Scholes, and Robert Merton, is the foundational framework for pricing European options. The formula is:</p>
+    <div class="formula">C = S₀N(d₁) - Ke⁻ʳᵀN(d₂)</div>
+    <p>Where:</p>
+    <div class="formula">d₁ = [ln(S₀/K) + (r + σ²/2)T] / (σ√T) &nbsp;&nbsp;&nbsp; d₂ = d₁ - σ√T</div>
+    <ul>
+        <li><strong>S₀</strong> = current stock price</li>
+        <li><strong>K</strong> = strike price</li>
+        <li><strong>r</strong> = risk-free interest rate</li>
+        <li><strong>T</strong> = time to expiration (in years)</li>
+        <li><strong>σ</strong> = volatility of the underlying</li>
+        <li><strong>N(x)</strong> = cumulative standard normal distribution function</li>
+    </ul>
+
+    <p><strong>Key assumptions</strong> of Black-Scholes (and where it breaks down):</p>
+    <ol>
+        <li><strong>Constant volatility</strong> — In reality, volatility changes constantly. This is the biggest weakness.</li>
+        <li><strong>Log-normal price distribution</strong> — Real markets have fat tails (extreme moves happen more often than the model predicts).</li>
+        <li><strong>No transaction costs</strong> — Real trading has spreads, fees, and market impact.</li>
+        <li><strong>Continuous hedging</strong> — You can't continuously rebalance; you hedge in discrete intervals.</li>
+        <li><strong>European exercise only</strong> — American options can be exercised early.</li>
+    </ol>
+
+    <div class="callout red">
+        <div class="callout-title">⚠️ Critical Understanding</div>
+        <p>Nobody at SIG uses raw Black-Scholes for real pricing. It's a <strong>starting framework</strong> — a common language. The real models are proprietary extensions that account for stochastic volatility, jump processes, skew dynamics, and empirical market behaviour. The value of understanding Black-Scholes is understanding <em>what it gets wrong</em> and <em>why</em>, because those imperfections create trading opportunities.</p>
+    </div>
+
+    <h4>The Binomial Model</h4>
+    <p>The binomial model (Cox-Ross-Rubinstein, 1979) prices options by building a tree of possible price movements. At each step, the stock can move up or down by a fixed factor. It's more intuitive and handles American-style exercise naturally.</p>
+
+    <h4>Put-Call Parity</h4>
+    <p>For European options, there's a fixed mathematical relationship between call and put prices:</p>
+    <div class="formula">C - P = S - Ke⁻ʳᵀ</div>
+    <p>This is a <strong>no-arbitrage condition</strong>. If it's violated, there's free money on the table. Market makers like SIG constantly monitor put-call parity across thousands of options. Violations are tiny and fleeting — you need speed and technology to capture them.</p>
+
+    <h3 id="ch1-volatility">Volatility: The Soul of Options</h3>
+
+    <p>If there's one concept that defines options trading, it's volatility. At SIG, you're not really trading options — <em>you're trading volatility</em>.</p>
+
+    <h4>Historical vs Implied Volatility</h4>
+    <ul>
+        <li><strong>Historical (realised) volatility:</strong> What the stock actually did — measured as the annualised standard deviation of past returns. It's backward-looking.</li>
+        <li><strong>Implied volatility (IV):</strong> What the market <em>expects</em> volatility to be — derived from current option prices using Black-Scholes in reverse. It's forward-looking.</li>
+    </ul>
+    <p>The gap between implied and realised volatility is where market makers make or lose money. If you sell options priced at 30% IV but the stock only moves at 20% realised vol, you've pocketed the difference through delta hedging.</p>
+
+    <h4>The Volatility Surface</h4>
+    <p>In reality, implied volatility is not a single number — it varies by both <strong>strike price</strong> and <strong>expiration date</strong>, forming a three-dimensional surface.</p>
+    <ul>
+        <li><strong>Volatility smile/skew (across strikes):</strong> OTM puts typically have higher IV than OTM calls for equities. This is called the <em>skew</em>. It reflects higher demand for downside protection and the empirical observation that markets crash more than they melt up.</li>
+        <li><strong>Term structure (across expirations):</strong> Normally, longer-dated options have higher IV. When short-term IV exceeds long-term IV, the term structure is <em>inverted</em> (backwardated) — usually signalling an expected near-term event like earnings or a Fed decision.</li>
+    </ul>
+
+    <div class="callout cyan">
+        <div class="callout-title">🎯 The SIG Volatility Edge</div>
+        <p>SIG's proprietary models attempt to predict how the volatility surface will evolve. If they believe the skew is too steep (OTM puts are too expensive relative to ATM options), they might sell OTM puts and buy ATM options. If they think the term structure should flatten, they might buy short-dated options and sell longer-dated ones. Every position is a nuanced bet on the <em>shape</em> of volatility, not just its level.</p>
+    </div>
+
+    <h4>The VIX — The "Fear Index"</h4>
+    <p>The VIX measures the market's expectation of 30-day volatility for the S&P 500, derived from SPX option prices. A VIX of 15 means the market expects the S&P to move about 15% annualised (or roughly ±1% per week). When the VIX spikes, fear is high; when it's low, complacency reigns.</p>
+
+    <h3 id="ch1-strategies">Key Options Strategies</h3>
+
+    <table>
+        <tr><th>Strategy</th><th>Construction</th><th>What You're Betting On</th></tr>
+        <tr><td><strong>Straddle</strong></td><td>Long call + long put, same strike & expiry</td><td>Big move in either direction (long volatility)</td></tr>
+        <tr><td><strong>Strangle</strong></td><td>Long OTM call + long OTM put</td><td>Cheaper than straddle; needs a bigger move to profit</td></tr>
+        <tr><td><strong>Vertical Spread</strong></td><td>Buy + sell options at different strikes, same expiry</td><td>Directional with capped risk and reward</td></tr>
+        <tr><td><strong>Calendar Spread</strong></td><td>Buy + sell same strike, different expirations</td><td>Time decay or term structure changes</td></tr>
+        <tr><td><strong>Iron Condor</strong></td><td>Short strangle + long strangle wider</td><td>Stock stays in a range (short volatility)</td></tr>
+        <tr><td><strong>Butterfly</strong></td><td>Three strikes: buy 1 low, sell 2 middle, buy 1 high</td><td>Stock pins at middle strike</td></tr>
+        <tr><td><strong>Collar</strong></td><td>Long stock + long put + short call</td><td>Protection with capped upside</td></tr>
+        <tr><td><strong>Ratio Spread</strong></td><td>Buy n options, sell m options (n ≠ m)</td><td>Specific view on skew or vol surface</td></tr>
+    </table>
+
+    <h3 id="ch1-market-making">Market Making: The SIG Core Business</h3>
+
+    <p>A market maker provides liquidity by continuously quoting two prices: a <strong>bid</strong> (the price they'll buy at) and an <strong>ask</strong> (the price they'll sell at). The difference is the <em>bid-ask spread</em>, and it's the market maker's compensation for taking on risk.</p>
+
+    <h4>How Market Making Works</h4>
+    <ol>
+        <li><strong>Quote:</strong> Post bid and ask prices for thousands of options simultaneously.</li>
+        <li><strong>Fill:</strong> When someone trades against your quote, you accumulate a position.</li>
+        <li><strong>Hedge:</strong> Use the underlying stock (or other options) to neutralize directional risk.</li>
+        <li><strong>Manage:</strong> Continuously adjust hedges as prices move, Greeks change, and new information arrives.</li>
+        <li><strong>Rinse & repeat:</strong> Thousands of times per day, across hundreds of underlyings, on 100+ exchanges.</li>
+    </ol>
+
+    <h4>The Market Maker's Enemies</h4>
+    <ul>
+        <li><strong>Adverse selection:</strong> Trading against someone who knows more than you. If an insider buys calls from you, you'll lose money on the hedge.</li>
+        <li><strong>Inventory risk:</strong> Accumulating too much of one position. If you're long 10,000 calls and the stock gaps down, you're in trouble.</li>
+        <li><strong>Model risk:</strong> Your pricing model is wrong. If IV should be 30% but your model says 25%, you're systematically underpricing the options you sell.</li>
+        <li><strong>Technology failures:</strong> If your system goes down, your quotes are stale, and you become a sitting target.</li>
+    </ul>
+
+    <div class="connection">
+        <div class="connection-title">🔗 Connective Tissue: Market Making ↔ HFT ↔ Game Theory</div>
+        <p>Market making is where all three disciplines converge. You need <strong>HFT-grade technology</strong> to quote competitively and hedge in real-time. You need <strong>game theory</strong> to understand adverse selection (is this counterparty informed?) and to set optimal spread widths. And you need <strong>options theory</strong> to price accurately. SIG's competitive advantage comes from excelling at all three simultaneously.</p>
+    </div>
+
+    <div class="crib-notes" id="ch1-crib">
+        <h4>📋 Chapter 1 Crib Notes — Options Trading</h4>
+        <ul>
+            <li><strong>Call</strong> = right to buy; <strong>Put</strong> = right to sell. Buyer pays premium, seller collects it.</li>
+            <li><strong>Premium = Intrinsic Value + Time Value.</strong> Time value always decays to zero.</li>
+            <li><strong>Delta</strong> = direction; <strong>Gamma</strong> = speed of delta change; <strong>Theta</strong> = time decay; <strong>Vega</strong> = volatility sensitivity.</li>
+            <li><strong>Gamma and Theta are two sides of a coin</strong> — you can't be long gamma without paying theta.</li>
+            <li><strong>Black-Scholes</strong> is the starting point, not the answer. Its key weakness: assumes constant volatility.</li>
+            <li><strong>Put-Call Parity:</strong> C - P = S - Ke⁻ʳᵀ. Violation = arbitrage.</li>
+            <li><strong>Implied vol > realised vol</strong> = option sellers win. Reverse = buyers win.</li>
+            <li><strong>Volatility surface</strong> = IV varies by strike (skew) and expiration (term structure).</li>
+            <li><strong>Market makers earn the spread</strong> but face adverse selection, inventory risk, and model risk.</li>
+            <li><strong>SIG is a volatility firm.</strong> They trade options, but they're really trading the market's assessment of uncertainty.</li>
+            <li><strong>Gamma scalping</strong> = delta-hedging a long gamma position to profit from realised volatility.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- =========================================== -->
+<!-- CHAPTER 2: HFT & HIGH-SPEED COMPUTING -->
+<!-- =========================================== -->
+<div class="chapter" id="ch2">
+    <div class="chapter-header">
+        <div class="chapter-num">Chapter 2</div>
+        <h2>High-Frequency Trading & High-Speed Computing: The Arms Race</h2>
+    </div>
+
+    <p>In modern markets, ideas are necessary but insufficient. The same mathematical insight, implemented with a 10-microsecond latency advantage, can mean the difference between profit and loss. SIG operates at the frontier of trading technology — not because speed alone makes money, but because speed enables the <em>execution</em> of strategies that are otherwise impossible.</p>
+
+    <h3 id="ch2-what">What Is High-Frequency Trading?</h3>
+
+    <p>HFT refers to trading strategies that operate at extreme speeds, holding positions for very short periods (microseconds to seconds) and executing large numbers of trades. But HFT is not a single strategy — it's a <em>capability</em> that enables many different strategies:</p>
+
+    <ul>
+        <li><strong>Market making:</strong> Quoting bid-ask prices and profiting from the spread. Speed ensures your quotes are fresh and your hedges are timely.</li>
+        <li><strong>Statistical arbitrage:</strong> Exploiting tiny mispricings between correlated securities. These disappear in milliseconds.</li>
+        <li><strong>Latency arbitrage:</strong> Being faster than other participants to react to new information (controversial and increasingly difficult).</li>
+        <li><strong>Event-driven:</strong> Reacting to economic data releases, earnings announcements, or order flow patterns before others.</li>
+    </ul>
+
+    <div class="callout">
+        <div class="callout-title">📊 Scale of HFT</div>
+        <p>HFT firms account for roughly 50-60% of all U.S. equity trading volume. The average holding period for an HFT trade is measured in seconds. The technology investment required to compete is enormous — top firms spend hundreds of millions on infrastructure annually.</p>
+    </div>
+
+    <h3 id="ch2-infrastructure">The Infrastructure Stack</h3>
+
+    <h4>Co-location</h4>
+    <p>Co-location means placing your servers in the <strong>same data centre as the exchange's matching engine</strong>. When the speed of light through fibre optic cable is approximately 200,000 km/s (about 5 microseconds per kilometre), every metre of cable matters.</p>
+    <ul>
+        <li>Major exchanges (NYSE, NASDAQ, CME) offer co-location services in their data centres.</li>
+        <li>Firms pay significant premiums for the closest possible rack positions.</li>
+        <li>Cross-connects (direct cables between your server and the exchange) are measured in metres.</li>
+        <li>SIG co-locates at all major global exchanges where they trade.</li>
+    </ul>
+
+    <h4>Network Infrastructure</h4>
+    <ul>
+        <li><strong>Microwave/millimetre-wave links:</strong> Between major exchanges (e.g., Chicago CME to New Jersey NYSE), microwave towers transmit data faster than fibre because microwaves travel closer to the speed of light in vacuum (~300,000 km/s vs ~200,000 km/s in fibre). The New York–Chicago route is approximately 1,000 km; microwave saves roughly 2-3 milliseconds over fibre.</li>
+        <li><strong>Kernel bypass networking:</strong> Technologies like DPDK, Solarflare OpenOnload, and Mellanox VMA allow network packets to reach your application directly, bypassing the operating system kernel's network stack. This eliminates microseconds of overhead per packet.</li>
+        <li><strong>Multicast market data:</strong> Exchanges broadcast market data via multicast — one transmission reaches all subscribers simultaneously, ensuring equal delivery times.</li>
+    </ul>
+
+    <h4>FPGAs — Field Programmable Gate Arrays</h4>
+    <p>FPGAs are semiconductor chips that can be programmed at the hardware level to perform specific computations. Unlike CPUs (which execute instructions sequentially) or GPUs (which excel at parallel floating-point work), FPGAs can be configured for <strong>deterministic, parallel processing of specific tasks</strong>.</p>
+    <ul>
+        <li><strong>Latency:</strong> FPGAs can process market data and generate orders in as little as <strong>hundreds of nanoseconds</strong>.</li>
+        <li><strong>Determinism:</strong> No operating system, no garbage collection, no cache misses. The latency is consistent.</li>
+        <li><strong>Applications:</strong> Market data parsing, risk checks, simple order generation, packet processing.</li>
+        <li><strong>Limitation:</strong> Harder to program than software. Complex strategies still run on CPUs with FPGA assistance for the most latency-critical components.</li>
+    </ul>
+
+    <h4>Hardware Timestamping</h4>
+    <p>Precise timing is fundamental. Network cards with hardware timestamping can capture packet arrival times with nanosecond precision, enabling firms to measure and optimise latency with surgical accuracy. GPS-synchronised clocks ensure all systems share a common time reference.</p>
+
+    <h3 id="ch2-microstructure">Market Microstructure: How Markets Really Work</h3>
+
+    <p>Market microstructure is the academic field that studies how trading mechanisms affect price formation, liquidity, and transaction costs. For an HFT trader, microstructure theory <em>is</em> the playbook.</p>
+
+    <h4>The Limit Order Book</h4>
+    <p>The order book is the central data structure of electronic markets. It contains all resting buy orders (bids) and sell orders (asks) at every price level, along with their sizes.</p>
+    <ul>
+        <li><strong>Best bid / best ask:</strong> The highest bid and lowest ask. The spread between them is the <em>bid-ask spread</em>.</li>
+        <li><strong>Depth:</strong> The quantity available at each price level. Thin books mean large orders will move the price.</li>
+        <li><strong>Price-time priority:</strong> Most exchanges match orders first by price (best price wins), then by time (first in queue wins at the same price).</li>
+    </ul>
+
+    <h4>Order Types</h4>
+    <table>
+        <tr><th>Order Type</th><th>Behaviour</th><th>Who Uses It</th></tr>
+        <tr><td><strong>Market order</strong></td><td>Executes immediately at best available price</td><td>Aggressive traders who want certainty of execution</td></tr>
+        <tr><td><strong>Limit order</strong></td><td>Rests in the book until the price is reached or it's cancelled</td><td>Passive traders / market makers</td></tr>
+        <tr><td><strong>IOC (Immediate or Cancel)</strong></td><td>Fill what's available now, cancel the rest</td><td>Aggressive electronic traders</td></tr>
+        <tr><td><strong>FOK (Fill or Kill)</strong></td><td>Fill the entire order or cancel it all</td><td>Large block trades</td></tr>
+        <tr><td><strong>Iceberg</strong></td><td>Shows only a portion of the total size</td><td>Large institutional orders hiding their size</td></tr>
+    </table>
+
+    <h4>The Matching Engine</h4>
+    <p>The matching engine is the heart of an exchange. It receives incoming orders, matches buyers with sellers based on priority rules, and generates execution reports. Modern matching engines operate with latencies of single-digit microseconds. CME's Globex engine processes millions of messages per second.</p>
+
+    <h4>Maker-Taker Fees</h4>
+    <p>Many exchanges use a <strong>maker-taker fee model</strong>: they <em>pay</em> traders who add liquidity (makers — those posting limit orders) and <em>charge</em> traders who take liquidity (takers — those sending market orders). This incentivises market making and tighter spreads.</p>
+
+    <h3 id="ch2-latency">The Latency Arms Race</h3>
+
+    <h4>Measuring Latency</h4>
+    <table>
+        <tr><th>Metric</th><th>What It Measures</th><th>Why It Matters</th></tr>
+        <tr><td><strong>Tick-to-trade</strong></td><td>Time from receiving market data to having an order on the wire</td><td>The single most important speed metric</td></tr>
+        <tr><td><strong>Average latency</strong></td><td>Mean response time</td><td>Useful but can hide problems</td></tr>
+        <tr><td><strong>Tail latency (p99)</strong></td><td>The slowest 1% of responses</td><td>Often more important than average — your worst moments define your losses</td></tr>
+        <tr><td><strong>Jitter</strong></td><td>Variance in latency</td><td>Inconsistency makes strategies unreliable</td></tr>
+    </table>
+
+    <div class="callout red">
+        <div class="callout-title">⚠️ The 99th Percentile Rule</div>
+        <p>In a SIG interview, if asked whether average or tail latency matters more, the answer is <strong>tail latency</strong>. A system with 5μs average but 500μs p99 will occasionally be 100x slower than expected. In competitive markets, those are the moments that cost you the most — you're slow precisely when the market is moving fast and it matters most.</p>
+    </div>
+
+    <h4>Physics of Speed</h4>
+    <ul>
+        <li><strong>Speed of light in vacuum:</strong> ~300,000 km/s (299,792 to be precise)</li>
+        <li><strong>Speed of light in fibre:</strong> ~200,000 km/s (refractive index ≈ 1.5)</li>
+        <li><strong>Speed of microwave in air:</strong> ~299,000 km/s (very close to vacuum)</li>
+        <li><strong>New York to Chicago (fibre):</strong> ~6.5 ms round trip</li>
+        <li><strong>New York to Chicago (microwave):</strong> ~4.3 ms round trip</li>
+        <li><strong>London to Frankfurt (fibre):</strong> ~4.2 ms round trip</li>
+    </ul>
+
+    <h3 id="ch2-software">Software Engineering for Trading</h3>
+
+    <h4>The Hot-Cold Architecture</h4>
+    <p>Trading systems separate the <strong>hot path</strong> (latency-critical: market data processing, signal generation, order routing) from the <strong>cold path</strong> (everything else: logging, risk reporting, P&L calculation, analytics).</p>
+    <ul>
+        <li>The hot path is written in C++ (or uses FPGAs) with extreme attention to memory allocation, cache utilisation, and branch prediction.</li>
+        <li>The cold path can use Python, Java, or any language — performance doesn't matter here.</li>
+        <li>The two communicate via shared memory, ring buffers, or messaging systems.</li>
+    </ul>
+
+    <h4>Key Engineering Principles</h4>
+    <ul>
+        <li><strong>Zero allocation on the hot path:</strong> Memory allocation triggers garbage collection (in managed languages) or system calls. Pre-allocate everything.</li>
+        <li><strong>Lock-free data structures:</strong> Mutexes cause threads to wait (blocking). Lock-free structures use atomic operations so threads never block, giving consistent latency.</li>
+        <li><strong>Cache-friendly data layout:</strong> CPU cache misses cost ~100ns each. Organise data so that frequently accessed fields are adjacent in memory.</li>
+        <li><strong>Branch prediction awareness:</strong> Modern CPUs predict which branch of an if-statement will be taken. Mispredictions cost ~15-20 cycles.</li>
+        <li><strong>Busy-wait over sleep:</strong> Sleeping a thread yields CPU to the scheduler; waking up adds microseconds. Hot path threads busy-wait (spin) on dedicated CPU cores.</li>
+    </ul>
+
+    <h4>Smart Order Routing (SOR)</h4>
+    <p>When a stock trades on multiple exchanges (as most do), SOR algorithms determine the best venue for each order. They consider:</p>
+    <ul>
+        <li>Price and available liquidity at each venue</li>
+        <li>Exchange fees (maker-taker, payment for order flow)</li>
+        <li>Latency to each venue</li>
+        <li>Fill probability and information leakage risk</li>
+        <li>Regulatory requirements (best execution obligations)</li>
+    </ul>
+
+    <div class="connection">
+        <div class="connection-title">🔗 Connective Tissue: HFT ↔ Options Market Making</div>
+        <p>Options market making amplifies the need for speed because of the <strong>dimensionality problem</strong>. A stock has one price. But an options chain might have hundreds of contracts (20 strike prices × 12 expirations = 240 options on a single stock). When the stock moves, <em>every</em> option needs to be repriced and rehedged simultaneously. This is why SIG needs HFT-grade infrastructure even for strategies that aren't traditionally considered "high-frequency." The speed requirement comes from the <em>breadth</em> of the portfolio, not the holding period.</p>
+    </div>
+
+    <div class="crib-notes" id="ch2-crib">
+        <h4>📋 Chapter 2 Crib Notes — HFT & Technology</h4>
+        <ul>
+            <li><strong>Co-location</strong> = servers in the exchange's data centre. Every metre matters.</li>
+            <li><strong>FPGA</strong> = hardware-level programmable chips. Hundreds of nanoseconds. Deterministic. Hard to program.</li>
+            <li><strong>Kernel bypass</strong> = network packets skip OS overhead, going directly to the application.</li>
+            <li><strong>Microwave links</strong> beat fibre by ~30% (speed of light in air vs glass).</li>
+            <li><strong>Tick-to-trade</strong> = the key metric. Tail latency (p99) matters more than average.</li>
+            <li><strong>Matching engine</strong> = the core of an exchange. Price-time priority.</li>
+            <li><strong>Hot path</strong> = C++/FPGA, zero allocations, lock-free, cache-friendly. <strong>Cold path</strong> = Python/Java for everything else.</li>
+            <li><strong>Order book depth, spread, and order types</strong> are fundamental vocabulary.</li>
+            <li><strong>Options MM needs HFT speed</strong> because of the dimensionality problem — hundreds of contracts to reprice per stock move.</li>
+            <li><strong>Maker-taker fees</strong> incentivise liquidity provision. Market makers often earn rebates.</li>
+            <li><strong>Jitter</strong> (latency variance) is as dangerous as high average latency.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- =========================================== -->
+<!-- CHAPTER 3: GAME THEORY & DECISION SCIENCE -->
+<!-- =========================================== -->
+<div class="chapter" id="ch3">
+    <div class="chapter-header">
+        <div class="chapter-num">Chapter 3</div>
+        <h2>Game Theory & Decision Science: Thinking Under Uncertainty</h2>
+    </div>
+
+    <p>SIG doesn't just use game theory as a metaphor — they <em>live</em> it. New traders learn poker before they learn to trade. The firm was founded by poker players. Every trading decision is a decision under uncertainty with incomplete information, and game theory provides the rigorous framework for making those decisions optimally.</p>
+
+    <h3 id="ch3-foundations">Foundations of Game Theory</h3>
+
+    <h4>What Is Game Theory?</h4>
+    <p>Game theory is the mathematical study of strategic interaction — situations where your optimal decision depends on what others are doing. Developed by John von Neumann and Oskar Morgenstern (1944) and revolutionised by John Nash (1950), it provides frameworks for understanding competitive and cooperative behaviour.</p>
+
+    <h4>Key Concepts</h4>
+
+    <p><strong>Nash Equilibrium:</strong> A set of strategies where no player can improve their outcome by unilaterally changing their own strategy. It's a stable state — everyone is doing the best they can given what everyone else is doing.</p>
+    <ul>
+        <li>In the classic Prisoner's Dilemma, mutual defection is the Nash Equilibrium (even though mutual cooperation would be better for both).</li>
+        <li>Markets often settle into Nash Equilibria — for example, bid-ask spreads tend to reach levels where no single market maker can profitably deviate.</li>
+    </ul>
+
+    <p><strong>Dominant Strategy:</strong> A strategy that's optimal regardless of what your opponents do. If you have one, always play it. In trading, truly dominant strategies are rare — most situations require conditional reasoning.</p>
+
+    <p><strong>Zero-Sum vs Positive-Sum Games:</strong></p>
+    <ul>
+        <li><strong>Zero-sum:</strong> One player's gain is another's loss. Short-term trading and poker are approximately zero-sum.</li>
+        <li><strong>Positive-sum:</strong> Total value can grow. Long-term investing is positive-sum (companies create value). Market making is arguably positive-sum because it provides liquidity that benefits all participants.</li>
+    </ul>
+
+    <p><strong>Complete vs Incomplete Information:</strong></p>
+    <ul>
+        <li><strong>Complete information:</strong> Everyone knows the rules, payoffs, and others' options (e.g., chess).</li>
+        <li><strong>Incomplete information:</strong> Hidden information exists (e.g., poker — you can't see others' cards). Trading is almost always incomplete information.</li>
+    </ul>
+
+    <p><strong>Mixed Strategies:</strong> Instead of always choosing one action, you randomise between actions with specific probabilities. Nash showed that every finite game has at least one equilibrium, possibly in mixed strategies. In trading, this means sometimes the optimal response isn't deterministic — it's probabilistic.</p>
+
+    <h4>The Prisoner's Dilemma and Repeated Games</h4>
+    <p>In the classic single-round Prisoner's Dilemma, defection dominates. But in <em>repeated</em> games (where you play many rounds against the same opponent), cooperation can emerge. Robert Axelrod's famous tournament (1984) showed that <strong>tit-for-tat</strong> — start by cooperating, then mirror your opponent's last move — outperformed all other strategies.</p>
+
+    <p>In trading, many interactions are repeated. If you consistently trade fairly with a counterparty, they'll continue providing good prices. If you exploit someone once, they'll widen their spreads against you or stop trading with you entirely. Reputation matters.</p>
+
+    <h4>Auction Theory</h4>
+    <p>Markets are essentially continuous auctions. Key concepts:</p>
+    <ul>
+        <li><strong>Winner's curse:</strong> If you win an auction (or if you're the one filling a large order), you bid the highest — which should make you wonder if you overvalued what you bought. Correcting for winner's curse is essential in market making.</li>
+        <li><strong>Revenue equivalence:</strong> Under certain conditions, different auction formats generate the same expected revenue. But in practice, the format matters enormously for trading strategy.</li>
+        <li><strong>Information revelation:</strong> Your actions reveal information about your beliefs. Market makers must balance quoting aggressively (to win trades) with quoting conservatively (to avoid revealing too much information).</li>
+    </ul>
+
+    <h3 id="ch3-ev">Expected Value: The Master Concept</h3>
+
+    <p>Expected value (EV) is the single most important concept in trading, gambling, and decision-making under uncertainty. It is the probability-weighted average of all possible outcomes.</p>
+
+    <div class="formula">EV = Σ(Pᵢ × Outcomeᵢ) for all possible outcomes i</div>
+
+    <h4>EV in Action</h4>
+    <p><strong>Example 1:</strong> A coin flip pays $20 on heads, costs $10 on tails.</p>
+    <div class="formula">EV = 0.5 × $20 + 0.5 × (-$10) = $10 - $5 = +$5</div>
+    <p>This is a positive EV bet. Take it every time. Over thousands of flips, you'll average $5 per flip.</p>
+
+    <p><strong>Example 2:</strong> You roll a fair 6-sided die. You win the face value in dollars. How much would you pay to play?</p>
+    <div class="formula">EV = (1 + 2 + 3 + 4 + 5 + 6) / 6 = 21/6 = $3.50</div>
+    <p>Pay anything less than $3.50 and you have a positive EV game.</p>
+
+    <p><strong>Example 3:</strong> An option trade has a 30% chance of making $100,000 and a 70% chance of losing $20,000.</p>
+    <div class="formula">EV = 0.3 × $100,000 + 0.7 × (-$20,000) = $30,000 - $14,000 = +$16,000</div>
+    <p>Despite losing 70% of the time, this is a great trade. This is exactly how SIG thinks. They don't ask "will I win this trade?" They ask "is the expected value positive?"</p>
+
+    <div class="callout green">
+        <div class="callout-title">💡 The SIG Mantra</div>
+        <p><strong>Process over outcome.</strong> A good decision can have a bad outcome (you were right to take the +EV bet even though you lost this time). A bad decision can have a good outcome (you shouldn't have taken that risk even though you got lucky). SIG judges decisions by their <em>process</em> — was the EV analysis correct? — not by individual results. Over time, good process always wins.</p>
+    </div>
+
+    <h3 id="ch3-poker">Poker and Trading: The Deep Connection</h3>
+
+    <p>SIG teaches poker to new traders not as a perk, but as <em>curriculum</em>. The firm is home to World Series of Poker Bracelet winners Bill Chen and Jerrod Ankenman, who co-authored <em>The Mathematics of Poker</em>. Here's why the connection runs so deep:</p>
+
+    <table>
+        <tr><th>Concept</th><th>In Poker</th><th>In Trading</th></tr>
+        <tr><td><strong>Expected value</strong></td><td>Calculate pot odds vs hand odds for every decision</td><td>Calculate EV of every trade vs its risk</td></tr>
+        <tr><td><strong>Incomplete information</strong></td><td>You can't see opponents' cards</td><td>You don't know others' positions, intentions, or information</td></tr>
+        <tr><td><strong>Position sizing</strong></td><td>Bet sizing relative to pot and stack</td><td>Trade sizing relative to portfolio and risk budget</td></tr>
+        <tr><td><strong>Pot odds</strong></td><td>Reward/risk ratio of calling a bet</td><td>Risk/reward ratio of entering a trade</td></tr>
+        <tr><td><strong>Reading opponents</strong></td><td>Betting patterns reveal hand strength</td><td>Order flow patterns reveal informed trading</td></tr>
+        <tr><td><strong>Tilt</strong></td><td>Emotional play after bad beats</td><td>Revenge trading after losses</td></tr>
+        <tr><td><strong>Bankroll management</strong></td><td>Don't risk going bust</td><td>Don't risk blowing up</td></tr>
+        <tr><td><strong>Variance tolerance</strong></td><td>Losing sessions don't mean losing strategy</td><td>Losing days don't mean losing edge</td></tr>
+        <tr><td><strong>Range-based thinking</strong></td><td>Opponent has a range of possible hands</td><td>Stock has a range of possible outcomes</td></tr>
+        <tr><td><strong>Game selection</strong></td><td>Play tables where you have an edge</td><td>Trade markets where you have an edge</td></tr>
+    </table>
+
+    <h4>Pot Odds: A Trading Metaphor</h4>
+    <p>In poker, pot odds compare the cost of calling to the potential reward:</p>
+    <div class="formula">Pot Odds = Cost of Call / (Pot Size + Cost of Call)</div>
+    <p>If the pot is $100 and you must call $20, your pot odds are 20/120 = 16.7%. You need at least a 16.7% chance of winning to make the call profitable.</p>
+    <p>In trading: if you risk $10,000 on a trade that could make $40,000, you need at least a 20% win probability (10,000/50,000) for positive EV. This is the same calculation.</p>
+
+    <h3 id="ch3-bayesian">Bayesian Thinking: Updating Beliefs</h3>
+
+    <p>Bayesian inference is the mathematical framework for updating your beliefs as new evidence arrives. It's central to how SIG traders think.</p>
+
+    <div class="formula">P(A|B) = P(B|A) × P(A) / P(B)</div>
+
+    <p>In words: the probability of A given B equals the probability of B given A, times the prior probability of A, divided by the probability of B.</p>
+
+    <h4>Trading Application</h4>
+    <p>Suppose you believe a stock has a 60% chance of going up tomorrow (your prior). Then you see unusual options activity — heavy call buying. This is new evidence. How do you update?</p>
+    <ul>
+        <li>If heavy call buying is more likely in a "stock going up" world, your posterior probability should increase above 60%.</li>
+        <li>If heavy call buying is common regardless of outcome (maybe it's just retail activity), it shouldn't change your belief much.</li>
+        <li>The key is the <em>likelihood ratio</em>: how much more likely is this evidence under one hypothesis vs the other?</li>
+    </ul>
+
+    <p>Good traders are <strong>Bayesian updaters</strong> — they constantly revise their views based on new data. Bad traders are either <strong>too stubborn</strong> (ignoring new evidence) or <strong>too reactive</strong> (overweighting every new piece of information).</p>
+
+    <div class="callout pink">
+        <div class="callout-title">🧠 Cognitive Biases to Watch</div>
+        <p>Game theory and decision science also teach you to recognise your own cognitive failures:</p>
+        <ul>
+            <li><strong>Anchoring:</strong> Over-weighting the first piece of information you received.</li>
+            <li><strong>Confirmation bias:</strong> Seeking evidence that supports your existing view.</li>
+            <li><strong>Recency bias:</strong> Over-weighting recent events over base rates.</li>
+            <li><strong>Loss aversion:</strong> Losses feel ~2x worse than equivalent gains feel good. This makes people hold losers too long and sell winners too early.</li>
+            <li><strong>Sunk cost fallacy:</strong> Throwing good money after bad because you've already invested.</li>
+            <li><strong>Overconfidence:</strong> Systematically believing your estimates are more accurate than they are.</li>
+        </ul>
+    </div>
+
+    <h3 id="ch3-risk">Risk Management: Sizing Your Bets</h3>
+
+    <h4>The Kelly Criterion</h4>
+    <p>Kelly (1956) solved the problem of optimal bet sizing: how much of your bankroll should you risk on each positive EV bet to maximise long-term growth?</p>
+
+    <div class="formula">f* = (bp - q) / b</div>
+    <p>Where f* = fraction of bankroll to bet, b = net odds (win amount / loss amount), p = probability of winning, q = 1 - p.</p>
+
+    <p><strong>Example:</strong> A bet wins $200 with 60% probability and loses $100 with 40% probability.</p>
+    <div class="formula">f* = (2 × 0.6 - 0.4) / 2 = (1.2 - 0.4) / 2 = 0.8 / 2 = 0.40</div>
+    <p>Kelly says bet 40% of your bankroll. In practice, most professionals use <strong>fractional Kelly</strong> (1/2 Kelly or 1/4 Kelly) to reduce volatility and protect against estimation errors.</p>
+
+    <h4>Risk of Ruin</h4>
+    <p>Even with a positive EV strategy, bad position sizing can lead to ruin. Risk of ruin is the probability of losing everything. Key insight: <strong>the risk of ruin is non-zero even with a positive edge if your bets are too large.</strong></p>
+
+    <h4>Why Many Small Bets Beat Few Large Bets</h4>
+    <p>With a positive edge, the <strong>law of large numbers</strong> works in your favour over many trials. The more bets you make, the more your actual results converge to the expected value. This is why diversification works, why market makers take thousands of small positions instead of a few big ones, and why professional poker players play thousands of hands.</p>
+
+    <div class="connection">
+        <div class="connection-title">🔗 Connective Tissue: Game Theory ↔ All Disciplines</div>
+        <p>Game theory is the intellectual glue that binds everything at SIG. <strong>Options pricing</strong> is a game against the market — is the implied volatility correct? <strong>Market making</strong> is a repeated game with informed and uninformed traders. <strong>Technology decisions</strong> are games against other firms (invest in speed, or compete on models?). <strong>Team collaboration</strong> is a coordination game. Even <strong>hiring</strong> is informed by game theory — SIG uses poker and games in interviews to observe decision-making under uncertainty in real time.</p>
+    </div>
+
+    <div class="crib-notes" id="ch3-crib">
+        <h4>📋 Chapter 3 Crib Notes — Game Theory & Decision Science</h4>
+        <ul>
+            <li><strong>Nash Equilibrium:</strong> No player can improve by unilaterally changing strategy.</li>
+            <li><strong>EV = Σ(probability × outcome).</strong> Always calculate EV before deciding. Process > outcome.</li>
+            <li><strong>Pot odds</strong> in poker = risk/reward in trading. Same math, different table.</li>
+            <li><strong>Bayesian updating:</strong> P(A|B) = P(B|A) × P(A) / P(B). Update beliefs as evidence arrives.</li>
+            <li><strong>Kelly Criterion:</strong> f* = (bp - q) / b. Optimal bet sizing. Use fractional Kelly in practice.</li>
+            <li><strong>Risk of ruin</strong> is real even with positive EV. Size matters more than edge.</li>
+            <li><strong>Tilt</strong> = emotional decision-making. The most expensive leak in both poker and trading.</li>
+            <li><strong>Many small bets > few large bets</strong> (law of large numbers).</li>
+            <li><strong>Winner's curse:</strong> Winning an auction means you bid the highest. Should worry you.</li>
+            <li><strong>Repeated games allow cooperation.</strong> Reputation matters. Tit-for-tat wins.</li>
+            <li><strong>Know your cognitive biases:</strong> anchoring, confirmation, loss aversion, overconfidence.</li>
+            <li><strong>Incomplete information</strong> is the norm. Trade (and live) accordingly.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- =========================================== -->
+<!-- CHAPTER 4: CROSS-TEAM COLLABORATION -->
+<!-- =========================================== -->
+<div class="chapter" id="ch4">
+    <div class="chapter-header">
+        <div class="chapter-num">Chapter 4</div>
+        <h2>Working Across Specialised Teams: The Multiplier Effect</h2>
+    </div>
+
+    <p>SIG's stated belief: <em>"Smart people working together always come up with a better solution than the lone genius."</em> In a firm where traders, quantitative researchers, and software engineers must collaborate in real-time on systems that trade billions of dollars, the ability to work across boundaries isn't a soft skill — it's a survival skill.</p>
+
+    <h3 id="ch4-structure">How Trading Firms Are Structured</h3>
+
+    <h4>The Three Pillars</h4>
+    <p>Most quantitative trading firms organise around three core functions:</p>
+
+    <ol>
+        <li><strong>Trading:</strong> Making markets, managing positions, and making real-time decisions. Traders understand market dynamics, customer flow, and have the instincts forged by experience.</li>
+        <li><strong>Quantitative Research:</strong> Building models for pricing, risk, signal generation, and portfolio optimisation. Quants bring mathematical rigour and statistical methods.</li>
+        <li><strong>Technology:</strong> Building and maintaining the infrastructure — market data systems, execution platforms, risk engines, and the low-latency stack. Engineers make everything work at scale and speed.</li>
+    </ol>
+
+    <h4>Why Silos Are Dangerous</h4>
+    <ul>
+        <li><strong>Traders without quants</strong> make decisions on gut feeling, missing systematic patterns.</li>
+        <li><strong>Quants without traders</strong> build elegant models that don't work in real markets (ignoring liquidity, market impact, and the messy reality of execution).</li>
+        <li><strong>Engineers without domain context</strong> optimise the wrong things or build systems that don't match how traders actually work.</li>
+        <li>The best solutions emerge at the <em>intersections</em> — a trader noticing a pattern, a quant formalising it, and an engineer implementing it fast enough to profit.</li>
+    </ul>
+
+    <h3 id="ch4-communication">Communication Across Domains</h3>
+
+    <h4>The Translation Problem</h4>
+    <p>Each function speaks its own language. Traders talk about "flow," "skew," and "axe." Quants talk about "alpha," "Sharpe ratio," and "cross-validation." Engineers talk about "throughput," "p99," and "cache misses." The most valuable team members are <strong>bilingual</strong> — they can translate between domains.</p>
+
+    <h4>Principles of Effective Cross-Team Communication</h4>
+    <ol>
+        <li><strong>Lead with the problem, not the solution.</strong> Instead of "we need a faster database," say "our lookup latency is causing stale quotes in fast markets, costing us $X per day."</li>
+        <li><strong>Quantify everything.</strong> "This is slow" is useless. "Our p99 latency is 200μs but needs to be under 50μs to compete at these exchanges" is actionable.</li>
+        <li><strong>Understand constraints.</strong> Engineers can't make physics go faster. Traders can't predict the future. Quants can't model what they can't measure. Respect each domain's genuine limitations.</li>
+        <li><strong>Shared vocabulary.</strong> Invest time in learning enough of other domains to have meaningful conversations. You don't need to be an expert, but you need to be conversant.</li>
+        <li><strong>Intellectual honesty.</strong> If you're wrong, admit it quickly. If you don't know something, say so. Pretending creates compounding errors.</li>
+    </ol>
+
+    <h4>Decision Rights and Escalation</h4>
+    <p>Clear decision rights prevent paralysis. In trading firms:</p>
+    <ul>
+        <li><strong>Real-time trading decisions:</strong> The trader on the desk has authority. Speed matters more than consensus.</li>
+        <li><strong>Model changes:</strong> Require quant + trader agreement. A model that a trader doesn't trust won't be used.</li>
+        <li><strong>Infrastructure changes:</strong> Engineering leads, but must communicate impact and timeline to trading.</li>
+        <li><strong>Strategy changes:</strong> Collaborative. The best ideas emerge from all three functions debating together.</li>
+    </ul>
+
+    <h3 id="ch4-conflict">Productive Conflict and Debate</h3>
+
+    <p>At SIG, disagreement is not just tolerated — it's <em>expected</em>. If everyone agrees, someone isn't thinking hard enough.</p>
+
+    <h4>The "Red Team" Mentality</h4>
+    <p>Before implementing a new strategy or significant change, teams actively try to <strong>break</strong> their own ideas. This involves:</p>
+    <ul>
+        <li>Assigning someone to argue the opposite position (devil's advocate)</li>
+        <li>Stress-testing assumptions: "What if volatility doubles? What if liquidity disappears? What if our model is wrong by 20%?"</li>
+        <li>Post-mortems after failures — not to assign blame, but to understand what went wrong and improve the process</li>
+    </ul>
+
+    <h4>Psychological Safety</h4>
+    <p>For productive conflict to work, people need to feel safe challenging ideas — including ideas from senior people. SIG's culture of "questioning assumptions" only works if junior team members genuinely believe they won't be punished for pushing back. This is a deliberate cultural investment.</p>
+
+    <div class="callout green">
+        <div class="callout-title">💡 The Amazon "Disagree and Commit" Model</div>
+        <p>A useful framework used at many high-performance firms: debate vigorously, but once a decision is made, commit fully. You can disagree with the decision, but you don't undermine it. If you turn out to be right, the team learns; if not, no "I told you so." This prevents both groupthink (everyone agrees too easily) and paralysis (nobody agrees so nothing happens).</p>
+    </div>
+
+    <h4>Cross-Functional Project Success Patterns</h4>
+    <table>
+        <tr><th>Pattern</th><th>What It Looks Like</th></tr>
+        <tr><td><strong>Embedded team members</strong></td><td>An engineer sits with the trading desk. A quant spends time in the tech war room.</td></tr>
+        <tr><td><strong>Shared metrics</strong></td><td>Everyone is measured on the same P&L, not separate function-level KPIs.</td></tr>
+        <tr><td><strong>Joint retrospectives</strong></td><td>All three functions review what happened, not just their own piece.</td></tr>
+        <tr><td><strong>Rotational programs</strong></td><td>SIG rotates new hires through different desks and functions.</td></tr>
+        <tr><td><strong>Social integration</strong></td><td>Games nights, sports teams, shared meals. Relationships built outside of pressure situations transfer to pressure situations.</td></tr>
+    </table>
+
+    <div class="connection">
+        <div class="connection-title">🔗 Connective Tissue: Teamwork ↔ Game Theory ↔ SIG Culture</div>
+        <p>Cross-team collaboration is itself a game theory problem. Each function could optimise locally (engineers build the fastest system regardless of usability; quants build the most complex model regardless of implementability) — but the Nash Equilibrium of local optimisation is worse for everyone. SIG's culture consciously pushes teams toward the <em>cooperative equilibrium</em> where joint optimisation produces better outcomes for all. The games they play together (poker nights, board game evenings) reinforce this cooperative instinct.</p>
+    </div>
+
+    <div class="crib-notes" id="ch4-crib">
+        <h4>📋 Chapter 4 Crib Notes — Cross-Team Collaboration</h4>
+        <ul>
+            <li><strong>Three pillars:</strong> Trading, Quantitative Research, Technology. Best outcomes at intersections.</li>
+            <li><strong>Be bilingual.</strong> Learn enough of other domains to have real conversations.</li>
+            <li><strong>Lead with the problem,</strong> not the solution. Quantify impact.</li>
+            <li><strong>Intellectual honesty</strong> is non-negotiable. Admit what you don't know.</li>
+            <li><strong>Disagree and commit.</strong> Debate hard, then align fully once decided.</li>
+            <li><strong>Red team your own ideas</strong> before others do it for you.</li>
+            <li><strong>Shared P&L metrics</strong> align incentives better than function-level KPIs.</li>
+            <li><strong>Psychological safety</strong> enables productive conflict. Without it, people hide problems.</li>
+            <li><strong>Silos kill.</strong> Traders without tech lose on speed. Quants without traders lose on reality.</li>
+            <li><strong>SIG rotates new hires</strong> through different functions to build cross-domain empathy.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- =========================================== -->
+<!-- CHAPTER 5: LIFE AT SIG -->
+<!-- =========================================== -->
+<div class="chapter" id="ch5">
+    <div class="chapter-header">
+        <div class="chapter-num">Chapter 5</div>
+        <h2>Life at Susquehanna International Group</h2>
+    </div>
+
+    <p>Susquehanna International Group (SIG) is one of the largest privately held financial firms in the world. Understanding the firm's culture, values, and working environment is just as important as understanding the technical material — perhaps more so, because culture fit is what separates a good candidate from a great one.</p>
+
+    <h3 id="ch5-history">Origins: From Poker Table to Global Trading Floor</h3>
+
+    <p>In the early 1980s, a group of friends from college began trading independently on the floor of the <strong>Philadelphia Stock Exchange</strong>. What set them apart wasn't finance degrees or Wall Street pedigrees — it was their <strong>quantitative skills and poker experience</strong>. They understood probability, expected value, and risk management intuitively from thousands of hours at the poker table.</p>
+
+    <p>Realising they could be more successful working collaboratively, the founders joined together in <strong>1987</strong> to start what is now Susquehanna International Group. The firm's name comes from the Susquehanna River in Pennsylvania, near their headquarters in <strong>Bala Cynwyd</strong> (a suburb of Philadelphia).</p>
+
+    <p>Today, SIG:</p>
+    <ul>
+        <li>Trades on <strong>more than 100 global exchanges</strong></li>
+        <li>Is one of the <strong>world's largest options market makers</strong></li>
+        <li>Has major offices in Philadelphia, Dublin (Ireland), Sydney, and other locations</li>
+        <li>Has significant investments including a major stake in ByteDance (TikTok's parent company)</li>
+        <li>Uses <strong>proprietary computer models</strong> to make trading decisions</li>
+        <li>Maintains its founding culture of games, collaboration, and quantitative rigour</li>
+    </ul>
+
+    <h3 id="ch5-culture">The Gaming Culture: More Than Fun</h3>
+
+    <p>Games aren't a corporate perk at SIG — they're <em>infrastructure</em>. The firm uses games to develop and assess the skills that matter most in trading.</p>
+
+    <h4>Poker</h4>
+    <p>SIG's signature game. New traders go through poker training as part of onboarding. The firm is home to WSOP Bracelet winners <strong>Bill Chen</strong> and <strong>Jerrod Ankenman</strong>, co-authors of <em>The Mathematics of Poker</em>. Poker teaches:</p>
+    <ul>
+        <li>Decision making under uncertainty (exactly like trading)</li>
+        <li>Expected value calculation in real time</li>
+        <li>Emotional discipline (managing tilt)</li>
+        <li>Reading opponents (understanding order flow)</li>
+        <li>Bankroll management (position sizing)</li>
+    </ul>
+
+    <h4>Chess</h4>
+    <p>Chess teaches <strong>decision tree pruning under time pressure</strong>. You can't calculate every possible branch, so you must identify the most important features of a position and form a plan quickly. This maps directly to trading, where you can't process all available information — you must focus on what matters most.</p>
+
+    <h4>Magic: The Gathering</h4>
+    <p>MTG requires <strong>decision making with imperfect information</strong>, observation of opponents, and strategic resource management. SIG takes it seriously enough that their <strong>head of trading in Sydney is a professional Magic player</strong>.</p>
+
+    <h4>Wizard (Card Game)</h4>
+    <p>Wizard is a trick-taking game with a betting element. It's "easy to learn and hard to master" — SIG uses it to introduce candidates to gaming during the interview process.</p>
+
+    <h4>Strategic Board Games</h4>
+    <p>Catan, Dominion, Backgammon, Hanabi, Power Grid, Love Letter, and The Resistance: Avalon are all popular at SIG. Each develops specific skills: negotiation (Catan), probability (Backgammon), cooperation with hidden information (Hanabi), and deception detection (Avalon).</p>
+
+    <h4>Esports</h4>
+    <p>SIG values action games that require <strong>reactions to small changes in a fast-paced environment</strong> — a direct parallel to monitoring market data feeds and reacting to price changes.</p>
+
+    <div class="callout gold">
+        <div class="callout-title">🎲 Why This Matters for Your Interview</div>
+        <p>Don't just know about these games — understand <em>why</em> SIG values each one. In an interview, saying "I play poker" is fine. Saying "I play poker because it teaches me to evaluate pot odds under time pressure, which is the same skill as evaluating risk-reward in a fast market" shows you understand the connection.</p>
+    </div>
+
+    <h3 id="ch5-interview">The SIG Interview Process</h3>
+
+    <h4>Stage 1: Online Assessment</h4>
+    <p>The <strong>SIG Quantitative Evaluation</strong> (20 minutes for internships, 60 minutes for full-time). Tests logic, probability, expected value, and puzzle-solving. Challenges include:</p>
+    <ul>
+        <li>Solving linear systems of equations</li>
+        <li>Calculating expected values</li>
+        <li>Complex puzzles (grid path-finding, combinatorics)</li>
+        <li>Brain teasers with quantitative elements</li>
+    </ul>
+
+    <h4>Stage 2: Phone Interview</h4>
+    <p>Covers your background, motivation ("Why SIG?"), market awareness, and math problems (probability, conditional probability, combinatorial analysis). Key points:</p>
+    <ul>
+        <li>Have a genuine, specific reason for wanting SIG (mention their game theory approach, culture, specific aspects)</li>
+        <li>Follow financial news (Bloomberg, FT, etc.)</li>
+        <li>Show your thinking process, not just answers</li>
+    </ul>
+
+    <h4>Stage 3: Technical Video Interview</h4>
+    <p>A 60-minute session with a senior trader. Primarily <strong>probability-based math questions</strong>, plus CV discussion. Expect questions that build on each other, getting progressively harder.</p>
+
+    <h4>Stage 4: Super Day (Final)</h4>
+    <p>Multiple interviews covering:</p>
+    <ul>
+        <li><strong>Expected value games:</strong> With cards, dice, or coins. You'll make trading decisions in a simulated market-making environment. They assess your math, composure, and communication.</li>
+        <li><strong>Card/dice games:</strong> Real games played with interviewers. Wizard is commonly used. They watch how you think, bet, and handle uncertainty.</li>
+        <li><strong>Behavioural interviews:</strong> Teamwork, communication, cultural fit.</li>
+    </ul>
+
+    <div class="callout cyan">
+        <div class="callout-title">🎯 Interview Tips from SIG's Own Guidance</div>
+        <ul>
+            <li><strong>Show your work.</strong> SIG cares more about how you think than whether you get the exact answer.</li>
+            <li><strong>Be comfortable with uncertainty.</strong> If you don't know, say so and work through it.</li>
+            <li><strong>Calculate quickly but accurately.</strong> Mental math speed matters.</li>
+            <li><strong>Communicate clearly.</strong> Explain your reasoning out loud as you work.</li>
+            <li><strong>Be calibrated.</strong> When you estimate, give confidence intervals. Don't be overconfident.</li>
+        </ul>
+    </div>
+
+    <h3 id="ch5-values">SIG's Core Values</h3>
+
+    <table>
+        <tr><th>Value</th><th>What SIG Says</th><th>What It Means in Practice</th></tr>
+        <tr><td><strong>Good Decision Making</strong></td><td>"A rigorous and analytical approach... requires reflection and practice."</td><td>Data-driven. Challenge assumptions. Post-mortem failures. Process > outcome.</td></tr>
+        <tr><td><strong>Teamwork</strong></td><td>"Smart people working together always beat the lone genius."</td><td>Collaboration isn't optional. Best ideas emerge from diverse teams debating.</td></tr>
+        <tr><td><strong>Belonging</strong></td><td>"A culture of collaboration that encourages every employee to feel welcome."</td><td>Psychological safety. Diversity of thought. Ask questions freely.</td></tr>
+        <tr><td><strong>Growth Mindset</strong></td><td>"Constantly learning and challenging ourselves to grow."</td><td>Nobody is "done" developing. Learn from mistakes. Seek feedback.</td></tr>
+        <tr><td><strong>Expertise</strong></td><td>"We value the expertise of the people we hire."</td><td>Deep domain knowledge matters. Each person has meaningful impact.</td></tr>
+        <tr><td><strong>Integrity</strong></td><td>"Dependability and honesty are the foundation of our relationships."</td><td>Don't hide losses. Don't fudge numbers. Trust is everything.</td></tr>
+    </table>
+
+    <h4>What Glassdoor & Employee Reviews Say</h4>
+    <ul>
+        <li><strong>Ratings:</strong> ~75% of employees recommend working at SIG. 3.8/5 for work-life balance, 3.9/5 for culture.</li>
+        <li><strong>Positives frequently mentioned:</strong> Collaborative culture, game nights, intellectual stimulation, training programs, competitive compensation, smart colleagues.</li>
+        <li><strong>Negatives sometimes mentioned:</strong> Demanding hours during market events, steep learning curve, can feel intense.</li>
+        <li><strong>The consistent theme:</strong> SIG attracts people who genuinely enjoy solving hard problems and competing — not against each other, but against the market.</li>
+    </ul>
+
+    <div class="connection">
+        <div class="connection-title">🔗 Connective Tissue: The Full Picture</div>
+        <p>Every chapter in this guide connects back to SIG's DNA. The firm was built by poker players who understood <strong>expected value</strong> (Chapter 3) and applied it to <strong>options markets</strong> (Chapter 1). As markets went electronic, they invested in <strong>technology</strong> (Chapter 2) to maintain their edge. Their <strong>collaborative culture</strong> (Chapter 4) enables the cross-pollination between disciplines that creates better models, faster systems, and sharper trading decisions. And the <strong>gaming culture</strong> (Chapter 5) isn't nostalgia — it's the vehicle for transmitting all of these skills to each new generation of traders. The connective tissue isn't incidental. It's the whole point.</p>
+    </div>
+
+    <div class="crib-notes" id="ch5-crib">
+        <h4>📋 Chapter 5 Crib Notes — Life at SIG</h4>
+        <ul>
+            <li><strong>Founded 1987</strong> by poker-playing traders from the Philadelphia Stock Exchange floor.</li>
+            <li><strong>HQ: Bala Cynwyd, PA.</strong> Major offices in Dublin, Sydney, and others.</li>
+            <li><strong>100+ global exchanges.</strong> One of the world's largest options market makers.</li>
+            <li><strong>Poker is curriculum,</strong> not a perk. WSOP winners Bill Chen & Jerrod Ankenman work there.</li>
+            <li><strong>Games culture:</strong> Poker, chess, MTG, Wizard, Catan, esports, board games.</li>
+            <li><strong>Interview process:</strong> Online assessment → Phone → Technical → Super Day (games + math + behavioural).</li>
+            <li><strong>Show your thinking,</strong> not just answers. Process > outcome.</li>
+            <li><strong>Core values:</strong> Good decisions, teamwork, belonging, growth mindset, expertise, integrity.</li>
+            <li><strong>"Why SIG?"</strong> = Their unique combination of game theory, collaborative culture, and quantitative rigour. Be specific.</li>
+            <li><strong>~75% employee recommendation rate.</strong> Demanding but intellectually rewarding.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- =========================================== -->
+<!-- FINAL SYNTHESIS -->
+<!-- =========================================== -->
+<hr>
+<div class="chapter" id="synthesis">
+    <div class="chapter-header">
+        <div class="chapter-num">Synthesis</div>
+        <h2>The Five Threads, Woven Together</h2>
+    </div>
+
+    <p>Here's the thing that separates a good interview candidate from a great one: <strong>understanding that these five subjects aren't separate — they're one thing viewed from five angles.</strong></p>
+
+    <p>A SIG trader sits at a desk, watching options prices on a screen (Chapter 1), delivered by an infrastructure stack that processes millions of data points per second (Chapter 2). They make buy and sell decisions based on expected value calculations and game-theoretic reasoning about who's on the other side of the trade (Chapter 3). They collaborate with engineers and quants to improve the models and systems that give them an edge (Chapter 4). And they do all of this within a culture that treats games as training, debate as essential, and intellectual honesty as sacred (Chapter 5).</p>
+
+    <p>Every one of these threads reinforces the others:</p>
+
+    <ul>
+        <li><strong>Options theory gives you the "what"</strong> — what to trade, how to price it, what risks you're taking.</li>
+        <li><strong>Technology gives you the "how"</strong> — the speed, reliability, and scale to execute.</li>
+        <li><strong>Game theory gives you the "why"</strong> — the decision framework for when to act and how much to risk.</li>
+        <li><strong>Cross-team work gives you the "who"</strong> — the people you need and how to work with them.</li>
+        <li><strong>SIG's culture gives you the "where"</strong> — the environment that makes all of it possible.</li>
+    </ul>
+
+    <p>Walk into that interview knowing this, and you won't just answer questions. You'll <em>speak their language</em>.</p>
+
+    <div class="callout green">
+        <div class="callout-title">🎯 Final Advice</div>
+        <p>The single best thing you can do before your SIG interview: <strong>practice EV calculations until they're second nature.</strong> Calculate them in the shower, on the bus, while cooking. When they give you a dice game or card game, you should be computing expected values in real time without conscious effort. That — more than any specific fact in this document — is what will set you apart.</p>
+    </div>
+</div>
+
+<hr>
+
+<!-- REFERENCES -->
+<div class="references">
+    <h4>📚 Recommended Reading & References</h4>
+    <ul>
+        <li><em>The Mathematics of Poker</em> — Bill Chen & Jerrod Ankenman (SIG employees, WSOP winners)</li>
+        <li><em>Option Volatility and Pricing</em> — Sheldon Natenberg (the standard options textbook)</li>
+        <li><em>Dynamic Hedging</em> — Nassim Nicholas Taleb (practical options risk management)</li>
+        <li><em>Trading and Exchanges</em> — Larry Harris (market microstructure bible)</li>
+        <li><em>Flash Boys</em> — Michael Lewis (accessible HFT narrative, but take the editorialising with grain of salt)</li>
+        <li><em>The Art of Strategy</em> — Avinash Dixit & Barry Nalebuff (accessible game theory)</li>
+        <li><em>Thinking, Fast and Slow</em> — Daniel Kahneman (cognitive biases and decision making)</li>
+        <li><em>Fooled by Randomness</em> — Nassim Nicholas Taleb (understanding probability in life)</li>
+        <li><em>The Theory of Poker</em> — David Sklansky (foundational poker strategy)</li>
+        <li><em>Algorithmic Trading and DMA</em> — Barry Johnson (market microstructure and execution)</li>
+        <li><em>SIG website:</em> sig.com/who-we-are/ (culture, values, game theory approach)</li>
+    </ul>
+</div>
+
+<div style="text-align: center; padding: 3rem 0; color: var(--dim);">
+    <p style="font-size: 0.85rem;">Prepared with care. Good luck at SIG. 🎯</p>
+    <p style="font-size: 0.75rem; margin-top: 8px;"><a href="/game/" style="color: var(--accent2); text-decoration: none;">🎮 Test yourself with The Trading Floor game →</a></p>
+</div>
+
+</div><!-- end main-content -->
+
+<script>
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+});
+
+// Active sidebar highlighting
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            document.querySelectorAll('.sidebar a').forEach(a => a.style.color = '');
+            const active = document.querySelector(`.sidebar a[href="#${entry.target.id}"]`);
+            if (active) active.style.color = 'var(--accent2)';
+        }
+    });
+}, { rootMargin: '-80px 0px -60% 0px' });
+
+document.querySelectorAll('[id]').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

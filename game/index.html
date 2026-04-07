@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Trading Floor — SIG Interview Prep</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;600;700;900&display=swap');
+
+        :root {
+            --bg: #0a0e17;
+            --panel: #111827;
+            --border: #1e293b;
+            --green: #00ff88;
+            --red: #ff3366;
+            --blue: #3b82f6;
+            --gold: #fbbf24;
+            --cyan: #22d3ee;
+            --text: #e2e8f0;
+            --dim: #64748b;
+            --glow-green: 0 0 20px rgba(0, 255, 136, 0.3);
+            --glow-red: 0 0 20px rgba(255, 51, 102, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* TICKER */
+        .ticker-bar {
+            background: #000;
+            border-bottom: 1px solid var(--border);
+            padding: 8px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+        }
+        .ticker-content {
+            display: inline-block;
+            animation: ticker 30s linear infinite;
+        }
+        .ticker-content span { margin-right: 40px; }
+        .ticker-up { color: var(--green); }
+        .ticker-down { color: var(--red); }
+        .ticker-symbol { color: var(--dim); }
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* SCREENS */
+        .screen {
+            display: none;
+            min-height: 100vh;
+            padding-top: 50px;
+        }
+        .screen.active { display: flex; flex-direction: column; }
+
+        /* START SCREEN */
+        #start-screen {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(ellipse at center, #111827 0%, #0a0e17 70%);
+        }
+        .logo-title {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, var(--green), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+        .logo-subtitle {
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            color: var(--dim);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+        }
+        .start-input {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 1.2rem;
+            padding: 16px 24px;
+            border-radius: 12px;
+            width: 320px;
+            max-width: 90vw;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        .start-input:focus { border-color: var(--green); }
+        .start-btn {
+            margin-top: 1.5rem;
+            background: linear-gradient(135deg, var(--green), #00cc6a);
+            color: #000;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 16px 48px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glow-green);
+        }
+        .start-info {
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            max-width: 600px;
+            padding: 0 1rem;
+        }
+        .info-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .info-card .emoji { font-size: 1.8rem; margin-bottom: 6px; }
+        .info-card .label { font-size: 0.75rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.1em; }
+        .info-card .value { font-size: 0.9rem; font-weight: 600; margin-top: 4px; }
+
+        /* GAME SCREEN */
+        #game-screen { padding-top: 50px; }
+
+        .game-hud {
+            background: var(--panel);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: sticky;
+            top: 38px;
+            z-index: 50;
+        }
+        .hud-item {
+            text-align: center;
+        }
+        .hud-label {
+            font-size: 0.65rem;
+            color: var(--dim);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .hud-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .hud-portfolio { color: var(--green); }
+        .hud-lives { color: var(--red); }
+        .hud-streak { color: var(--gold); }
+        .hud-rank { color: var(--cyan); }
+        .hud-level { color: var(--blue); }
+        .hud-timer { color: var(--dim); }
+
+        .portfolio-bar {
+            height: 3px;
+            background: var(--border);
+            width: 100%;
+        }
+        .portfolio-fill {
+            height: 100%;
+            background: var(--green);
+            transition: width 0.5s ease, background 0.5s ease;
+        }
+
+        .game-main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            flex: 1;
+        }
+
+        .level-intro {
+            text-align: center;
+            padding: 4rem 1rem;
+            animation: fadeIn 0.8s ease;
+        }
+        .level-intro h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+        .level-intro .desk-name {
+            font-size: 1rem;
+            color: var(--cyan);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+        .level-intro p {
+            color: var(--dim);
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        .question-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            animation: slideUp 0.4s ease;
+        }
+        .question-category {
+            font-size: 0.7rem;
+            color: var(--cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 6px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .question-number {
+            font-size: 0.75rem;
+            color: var(--dim);
+            margin-bottom: 12px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 0.8rem;
+        }
+        .question-context {
+            font-size: 0.85rem;
+            color: var(--dim);
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 8px;
+            border-left: 3px solid var(--cyan);
+        }
+
+        .timer-bar {
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+        .timer-fill {
+            height: 100%;
+            background: var(--green);
+            border-radius: 2px;
+            transition: width 0.1s linear, background 0.3s ease;
+        }
+        .timer-fill.warning { background: var(--gold); }
+        .timer-fill.danger { background: var(--red); }
+
+        .answers-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        @media (max-width: 600px) {
+            .answers-grid { grid-template-columns: 1fr; }
+        }
+        .answer-btn {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 16px 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            line-height: 1.4;
+            font-family: 'Inter', sans-serif;
+        }
+        .answer-btn:hover:not(.disabled) {
+            border-color: var(--cyan);
+            background: rgba(34, 211, 238, 0.05);
+            transform: translateY(-1px);
+        }
+        .answer-btn.correct {
+            border-color: var(--green);
+            background: rgba(0, 255, 136, 0.1);
+            box-shadow: var(--glow-green);
+        }
+        .answer-btn.wrong {
+            border-color: var(--red);
+            background: rgba(255, 51, 102, 0.1);
+            box-shadow: var(--glow-red);
+        }
+        .answer-btn.disabled { pointer-events: none; opacity: 0.5; }
+        .answer-btn.reveal-correct {
+            border-color: var(--green);
+            background: rgba(0, 255, 136, 0.05);
+        }
+
+        .explanation-box {
+            margin-top: 1.5rem;
+            padding: 16px 20px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            animation: fadeIn 0.4s ease;
+        }
+        .explanation-box h4 {
+            font-size: 0.8rem;
+            color: var(--cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+        }
+        .explanation-box p {
+            font-size: 0.9rem;
+            color: var(--dim);
+            line-height: 1.6;
+        }
+
+        .next-btn {
+            margin-top: 1.5rem;
+            background: var(--panel);
+            border: 1px solid var(--green);
+            color: var(--green);
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+        }
+        .next-btn:hover {
+            background: rgba(0, 255, 136, 0.1);
+            box-shadow: var(--glow-green);
+        }
+
+        /* P&L POPUP */
+        .pnl-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.5rem;
+            font-weight: 900;
+            font-family: 'JetBrains Mono', monospace;
+            z-index: 200;
+            pointer-events: none;
+            animation: pnlFloat 1.5s ease forwards;
+        }
+        .pnl-popup.profit { color: var(--green); text-shadow: 0 0 30px rgba(0,255,136,0.5); }
+        .pnl-popup.loss { color: var(--red); text-shadow: 0 0 30px rgba(255,51,102,0.5); }
+
+        @keyframes pnlFloat {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+            30% { opacity: 1; transform: translate(-50%, -60%) scale(1.2); }
+            100% { opacity: 0; transform: translate(-50%, -120%) scale(0.8); }
+        }
+
+        /* SCREEN SHAKE */
+        .shake {
+            animation: shake 0.5s ease;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10% { transform: translateX(-10px); }
+            20% { transform: translateX(10px); }
+            30% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            50% { transform: translateX(-5px); }
+        }
+
+        /* RED FLASH */
+        .red-flash {
+            animation: redFlash 0.3s ease;
+        }
+        @keyframes redFlash {
+            0% { background-color: rgba(255, 51, 102, 0.15); }
+            100% { background-color: transparent; }
+        }
+
+        /* GAME OVER */
+        #gameover-screen {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(ellipse at center, #1a0000 0%, #0a0e17 70%);
+        }
+        .crash-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 900;
+            color: var(--red);
+            text-shadow: 0 0 40px rgba(255,51,102,0.4);
+            margin-bottom: 8px;
+        }
+        .crash-subtitle {
+            font-size: 1rem;
+            color: var(--dim);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+        .final-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            padding: 0 1rem;
+        }
+        .final-stat {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .final-stat .label { font-size: 0.65rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.1em; }
+        .final-stat .value { font-size: 1.3rem; font-weight: 700; margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
+
+        /* WIN SCREEN */
+        #win-screen {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(ellipse at center, #0a1a0a 0%, #0a0e17 70%);
+        }
+        .win-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold), #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        /* LEADERBOARD */
+        .leaderboard {
+            max-width: 500px;
+            margin: 2rem auto;
+            width: 100%;
+            padding: 0 1rem;
+        }
+        .leaderboard h3 {
+            font-size: 0.8rem;
+            color: var(--dim);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .lb-entry {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 16px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+        }
+        .lb-rank { color: var(--gold); width: 30px; }
+        .lb-name { flex: 1; margin-left: 8px; }
+        .lb-score { color: var(--green); font-weight: 700; }
+
+        /* CONFETTI */
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            z-index: 300;
+            pointer-events: none;
+        }
+
+        /* MARGIN CALL OVERLAY */
+        .margin-call-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 0, 0, 0.15);
+            z-index: 250;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: marginCallPulse 0.5s ease infinite alternate;
+        }
+        .margin-call-text {
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 900;
+            color: var(--red);
+            text-shadow: 0 0 40px rgba(255,0,0,0.6);
+            letter-spacing: 0.2em;
+            animation: marginCallScale 0.3s ease;
+        }
+        @keyframes marginCallPulse {
+            0% { background: rgba(255, 0, 0, 0.1); }
+            100% { background: rgba(255, 0, 0, 0.2); }
+        }
+        @keyframes marginCallScale {
+            0% { transform: scale(0.5); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+    <div class="ticker-content" id="ticker"></div>
+</div>
+
+<!-- START SCREEN -->
+<div class="screen active" id="start-screen">
+    <div class="logo-title">THE TRADING FLOOR</div>
+    <div class="logo-subtitle">SIG Interview Prep Game</div>
+    <input type="text" class="start-input" id="player-name" placeholder="Enter your trader name" maxlength="20" autofocus>
+    <button class="start-btn" id="start-btn" onclick="startGame()">📈 START TRADING</button>
+    <div class="start-info">
+        <div class="info-card">
+            <div class="emoji">📊</div>
+            <div class="label">5 Desks</div>
+            <div class="value">Options, Tech, Strategy, Culture, Boss</div>
+        </div>
+        <div class="info-card">
+            <div class="emoji">💰</div>
+            <div class="label">Portfolio</div>
+            <div class="value">Start with $1M</div>
+        </div>
+        <div class="info-card">
+            <div class="emoji">❤️</div>
+            <div class="label">3 Lives</div>
+            <div class="value">Wrong = Losses</div>
+        </div>
+        <div class="info-card">
+            <div class="emoji">💀</div>
+            <div class="label">Margin Call</div>
+            <div class="value">3 wrong in a row = death</div>
+        </div>
+    </div>
+</div>
+
+<!-- GAME SCREEN -->
+<div class="screen" id="game-screen">
+    <div class="game-hud">
+        <div class="hud-item">
+            <div class="hud-label">Portfolio</div>
+            <div class="hud-value hud-portfolio" id="hud-portfolio">$1,000,000</div>
+        </div>
+        <div class="hud-item">
+            <div class="hud-label">Lives</div>
+            <div class="hud-value hud-lives" id="hud-lives">❤️❤️❤️</div>
+        </div>
+        <div class="hud-item">
+            <div class="hud-label">Streak</div>
+            <div class="hud-value hud-streak" id="hud-streak">🔥 0</div>
+        </div>
+        <div class="hud-item">
+            <div class="hud-label">Rank</div>
+            <div class="hud-value hud-rank" id="hud-rank">Intern</div>
+        </div>
+        <div class="hud-item">
+            <div class="hud-label">Desk</div>
+            <div class="hud-value hud-level" id="hud-level">1/5</div>
+        </div>
+        <div class="hud-item">
+            <div class="hud-label">Time</div>
+            <div class="hud-value hud-timer" id="hud-timer">⏱ 30s</div>
+        </div>
+    </div>
+    <div class="portfolio-bar">
+        <div class="portfolio-fill" id="portfolio-bar" style="width: 100%"></div>
+    </div>
+    <div class="game-main" id="game-main"></div>
+</div>
+
+<!-- GAME OVER SCREEN -->
+<div class="screen" id="gameover-screen">
+    <div class="crash-title">📉 MARGIN CALL</div>
+    <div class="crash-subtitle">Your portfolio has been liquidated</div>
+    <div class="final-stats" id="final-stats"></div>
+    <div class="leaderboard" id="leaderboard-go"></div>
+    <button class="start-btn" onclick="resetGame()">🔄 TRADE AGAIN</button>
+</div>
+
+<!-- WIN SCREEN -->
+<div class="screen" id="win-screen">
+    <div class="win-title">🏆 PARTNER</div>
+    <div class="crash-subtitle">You made it to the top</div>
+    <div class="final-stats" id="win-stats"></div>
+    <div class="leaderboard" id="leaderboard-win"></div>
+    <button class="start-btn" onclick="resetGame()">🔄 PLAY AGAIN</button>
+</div>
+
+<script>
+// ========== QUESTION BANK ==========
+const QUESTIONS = {
+    // LEVEL 1: OPTIONS DESK
+    1: [
+        {
+            q: "What gives you the right, but NOT the obligation, to BUY an asset at a specific price?",
+            answers: ["Call option", "Put option", "Futures contract", "Forward contract"],
+            correct: 0,
+            explanation: "A call option gives the holder the right (not obligation) to buy an asset at the strike price before expiration. SIG is one of the largest options market makers globally.",
+            category: "Options Basics"
+        },
+        {
+            q: "What gives you the right, but NOT the obligation, to SELL an asset at a specific price?",
+            answers: ["Call option", "Put option", "Swap contract", "Warrant"],
+            correct: 1,
+            explanation: "A put option gives the holder the right to sell at the strike price. If the market drops below your strike, your put becomes valuable — you can sell at a higher price than the market.",
+            category: "Options Basics"
+        },
+        {
+            q: "Which Greek measures how much an option's price changes when the underlying stock moves $1?",
+            answers: ["Gamma", "Theta", "Delta", "Vega"],
+            correct: 2,
+            explanation: "Delta measures the rate of change of option price per $1 move in the underlying. A delta of 0.5 means the option moves ~$0.50 for every $1 the stock moves. SIG traders monitor Delta constantly.",
+            category: "The Greeks"
+        },
+        {
+            q: "Which Greek measures the rate of change of Delta itself?",
+            answers: ["Theta", "Gamma", "Rho", "Vega"],
+            correct: 1,
+            explanation: "Gamma is the second derivative — it tells you how fast Delta changes. High Gamma means your Delta is very sensitive to price moves. This matters hugely for hedging.",
+            category: "The Greeks"
+        },
+        {
+            q: "Your option loses value every day just from time passing. Which Greek captures this?",
+            answers: ["Delta", "Vega", "Theta", "Gamma"],
+            correct: 2,
+            explanation: "Theta measures time decay — the amount an option loses per day. Options are wasting assets. All else equal, options lose value as expiration approaches. Theta is the enemy of option buyers.",
+            category: "The Greeks"
+        },
+        {
+            q: "Which Greek measures sensitivity to changes in implied volatility?",
+            answers: ["Delta", "Theta", "Rho", "Vega"],
+            correct: 3,
+            explanation: "Vega measures how much an option's price changes per 1% change in implied volatility. High Vega means the option is very sensitive to volatility changes. At SIG, understanding volatility is core.",
+            category: "The Greeks"
+        },
+        {
+            q: "You buy a call with strike $100 for $5. At expiration the stock is at $108. What's your profit?",
+            answers: ["$8", "$3", "$5", "$13"],
+            correct: 1,
+            explanation: "The call is worth $8 at expiration (108-100), but you paid $5 premium. Profit = $8 - $5 = $3. Always account for the premium paid!",
+            category: "Options P&L"
+        },
+        {
+            q: "What is the maximum loss for buying a call option?",
+            answers: ["Unlimited", "The strike price", "The premium paid", "The stock price"],
+            correct: 2,
+            explanation: "When you buy a call, the most you can lose is the premium you paid. Your downside is capped, but your upside is theoretically unlimited. This asymmetry is what makes options powerful.",
+            category: "Options Risk"
+        },
+        {
+            q: "An 'at-the-money' option has a strike price that is:",
+            answers: ["Above the current stock price", "Equal to the current stock price", "Below the current stock price", "Double the current stock price"],
+            correct: 1,
+            explanation: "ATM (at-the-money) means the strike equals the current stock price. ITM (in-the-money) means the option has intrinsic value. OTM (out-of-the-money) means it doesn't yet.",
+            category: "Options Basics"
+        },
+        {
+            q: "What's the Black-Scholes model primarily used for?",
+            answers: ["Predicting stock direction", "Pricing options", "Calculating dividends", "Setting interest rates"],
+            correct: 1,
+            explanation: "Black-Scholes is the foundational model for pricing European options. It takes into account the stock price, strike, time to expiry, risk-free rate, and volatility. SIG builds on and extends these models.",
+            category: "Options Pricing"
+        },
+        {
+            q: "Implied volatility represents:",
+            answers: ["Past price movements", "The market's expectation of future volatility", "The risk-free rate", "Trading volume"],
+            correct: 1,
+            explanation: "IV is forward-looking — it's derived from option prices and reflects what the market expects volatility to be. Higher IV = more expensive options. SIG's edge is in accurately pricing IV.",
+            category: "Volatility"
+        },
+        {
+            q: "A 'straddle' strategy involves:",
+            answers: ["Buying a call and selling a put at different strikes", "Buying both a call and a put at the same strike", "Selling two calls at the same strike", "Buying a call at two different expirations"],
+            correct: 1,
+            explanation: "A straddle = long call + long put, same strike and expiration. You profit if the stock moves a lot in either direction. You're essentially betting on volatility, not direction.",
+            category: "Options Strategies"
+        },
+        {
+            q: "What does 'put-call parity' establish?",
+            answers: ["Puts always cost more than calls", "A fixed relationship between call and put prices", "Puts and calls have equal delta", "Options always have positive time value"],
+            correct: 1,
+            explanation: "Put-call parity: C - P = S - K×e^(-rT). It creates a no-arbitrage relationship between European call/put prices. If violated, traders can earn risk-free profit. SIG actively monitors these relationships.",
+            category: "Options Theory"
+        },
+        {
+            q: "What is 'gamma scalping'?",
+            answers: ["Selling gamma to collect premium", "Hedging delta exposure by trading the underlying as the price moves", "Buying deep OTM options", "Trading volatility ETFs"],
+            correct: 1,
+            explanation: "Gamma scalping means maintaining a delta-neutral position while being long gamma. As the stock moves, you buy low and sell high to lock in profits. This is a core market-making technique at SIG.",
+            category: "Advanced Options"
+        },
+        {
+            q: "A market maker profits primarily from:",
+            answers: ["Predicting market direction", "The bid-ask spread", "Dividend payments", "Interest on margin"],
+            correct: 1,
+            explanation: "Market makers profit by buying at the bid and selling at the ask, earning the spread. SIG is one of the world's largest options market makers, providing liquidity across 100+ exchanges.",
+            category: "Market Making"
+        },
+        {
+            q: "What happens to Theta as an option approaches expiration?",
+            answers: ["It decreases", "It stays constant", "It accelerates (gets larger)", "It becomes zero"],
+            correct: 2,
+            explanation: "Theta decay accelerates as expiration approaches. In the last week, options lose value rapidly. This is why short-term options are so risky for buyers but attractive for sellers.",
+            category: "The Greeks"
+        },
+        {
+            q: "If you are 'delta neutral', your portfolio:",
+            answers: ["Has maximum gamma", "Has no sensitivity to small price changes in the underlying", "Is perfectly hedged forever", "Cannot lose money"],
+            correct: 1,
+            explanation: "Delta neutral means your overall portfolio delta is zero — small moves in the underlying don't affect your P&L. But it's not permanent; as the stock moves, delta changes (gamma), requiring rehedging.",
+            category: "Options Hedging"
+        },
+        {
+            q: "The 'volatility smile' refers to:",
+            answers: ["Traders being happy when volatility rises", "IV being the same for all strike prices", "IV being higher for deep ITM and OTM options vs ATM", "Volatility always increasing over time"],
+            correct: 2,
+            explanation: "The volatility smile shows that deep OTM and ITM options often have higher IV than ATM options. This contradicts Black-Scholes (which assumes constant vol) and reflects real market dynamics like tail risk.",
+            category: "Volatility"
+        },
+        {
+            q: "What is 'vanna'?",
+            answers: ["Sensitivity of vega to changes in the underlying price", "A type of options spread", "The second derivative of price", "Sensitivity of theta to time"],
+            correct: 0,
+            explanation: "Vanna = dVega/dSpot = dDelta/dVol. It measures how vega changes as the stock moves, or equivalently, how delta changes with volatility. Second-order Greeks like vanna matter for precise risk management.",
+            category: "Advanced Greeks"
+        },
+        {
+            q: "In options market making, 'skew' refers to:",
+            answers: ["The time value of an option", "The difference in implied volatility between OTM puts and OTM calls", "The bid-ask spread", "The number of contracts traded"],
+            correct: 1,
+            explanation: "Volatility skew shows that OTM puts typically have higher IV than OTM calls (for equities). This reflects demand for downside protection. Understanding skew is crucial for pricing at SIG.",
+            category: "Volatility"
+        }
+    ],
+
+    // LEVEL 2: TECH DESK — HFT & High-Speed Computing
+    2: [
+        {
+            q: "In HFT, what does 'co-location' mean?",
+            answers: ["Trading from multiple offices", "Placing servers physically close to the exchange's matching engine", "Using cloud computing", "Running code on your local machine"],
+            correct: 1,
+            explanation: "Co-location means placing your trading servers in the same data center as the exchange's matching engine. Every meter of cable = nanoseconds of latency. SIG co-locates at major exchanges worldwide.",
+            category: "HFT Infrastructure"
+        },
+        {
+            q: "What does FPGA stand for, and why is it used in trading?",
+            answers: ["Fast Programming Gateway Array — for web servers", "Field Programmable Gate Array — for ultra-low-latency processing", "Financial Processing & General Analytics", "Fixed Point Graphical Accelerator"],
+            correct: 1,
+            explanation: "FPGAs are chips you can program at the hardware level. Unlike CPUs (which process instructions sequentially), FPGAs process data in parallel at nanosecond speeds. They're used for market data parsing and order generation.",
+            category: "Trading Hardware"
+        },
+        {
+            q: "What is typical latency for a competitive HFT system?",
+            answers: ["1-5 seconds", "100-500 milliseconds", "Sub-microsecond to low microseconds", "10-50 milliseconds"],
+            correct: 2,
+            explanation: "Top HFT firms operate in the nanosecond to low microsecond range. The speed of light through fiber is ~5 microseconds per km. FPGA-based systems can process and respond in under 1 microsecond.",
+            category: "Latency"
+        },
+        {
+            q: "The 'order book' in electronic trading shows:",
+            answers: ["Historical trade data only", "All pending buy and sell orders at different price levels", "Only your own orders", "The daily trading volume"],
+            correct: 1,
+            explanation: "The order book (or limit order book) shows all resting buy (bid) and sell (ask) orders with their sizes at each price level. Reading the order book is fundamental to market microstructure.",
+            category: "Market Microstructure"
+        },
+        {
+            q: "What is 'market microstructure'?",
+            answers: ["The physical size of exchange buildings", "The study of how trading mechanisms affect price formation", "A type of algorithm", "The structure of trading teams"],
+            correct: 1,
+            explanation: "Market microstructure studies how trading mechanisms and rules affect the process of price discovery, liquidity, and transaction costs. It's the theoretical foundation of electronic market making.",
+            category: "Market Microstructure"
+        },
+        {
+            q: "Which programming language is most commonly used for ultra-low-latency trading systems?",
+            answers: ["Python", "Java", "C++", "JavaScript"],
+            correct: 2,
+            explanation: "C++ offers fine-grained memory control, no garbage collection pauses, and deterministic execution times. Python is used for research and backtesting, but C++ dominates the hot path of production trading systems.",
+            category: "Trading Technology"
+        },
+        {
+            q: "What is 'tick-to-trade' latency?",
+            answers: ["Time to complete a trade settlement", "Time from receiving market data to sending an order", "Time between two price changes", "The delay in market data feeds"],
+            correct: 1,
+            explanation: "Tick-to-trade measures the total time from receiving a market data update to having your response order on the wire. It's the key performance metric for trading system speed.",
+            category: "Latency"
+        },
+        {
+            q: "Why do HFT firms care about 'jitter' in their systems?",
+            answers: ["It sounds bad", "Inconsistent latency makes timing-sensitive strategies unreliable", "It causes market crashes", "It's a regulatory requirement"],
+            correct: 1,
+            explanation: "Jitter = variance in latency. Even if average latency is low, high jitter means sometimes you're fast and sometimes you're slow. For time-sensitive strategies, consistency (low jitter) is as important as raw speed.",
+            category: "System Performance"
+        },
+        {
+            q: "What does 'kernel bypass' achieve in trading systems?",
+            answers: ["Removes the operating system entirely", "Allows network packets to go directly to application, skipping OS overhead", "Bypasses firewalls", "Increases disk speed"],
+            correct: 1,
+            explanation: "Kernel bypass (e.g., DPDK, Solarflare OpenOnload) lets network data reach your application without going through the OS kernel's network stack. This eliminates microseconds of overhead per packet.",
+            category: "Trading Technology"
+        },
+        {
+            q: "What is 'smart order routing' (SOR)?",
+            answers: ["Using AI to predict markets", "Automatically directing orders to the best venue based on price, liquidity, and cost", "Encrypting trade data", "Manual order placement"],
+            correct: 1,
+            explanation: "SOR algorithms evaluate multiple exchanges and dark pools to find the best execution for each order. They consider price, available liquidity, fees, and speed. This is critical when trading across 100+ venues like SIG does.",
+            category: "Trading Systems"
+        },
+        {
+            q: "What is 'hot-cold architecture' in trading systems?",
+            answers: ["Temperature management for servers", "Separating latency-critical (hot) path from slower (cold) components", "Trading in summer vs winter", "A backup system design"],
+            correct: 1,
+            explanation: "The 'hot path' handles time-critical operations (market data, order execution) with minimal latency. The 'cold path' handles everything else (logging, risk, analytics). Keeping the hot path lean is essential.",
+            category: "System Architecture"
+        },
+        {
+            q: "Why would a trading firm use 'lock-free data structures'?",
+            answers: ["To prevent hacking", "To avoid CPU cache misses", "To eliminate mutex contention between threads, reducing latency spikes", "To save memory"],
+            correct: 2,
+            explanation: "Traditional locks (mutexes) can cause threads to wait, creating unpredictable latency spikes. Lock-free structures use atomic operations so threads never block, giving more consistent, lower latency.",
+            category: "Low-Latency Programming"
+        },
+        {
+            q: "What is the speed of light through fiber optic cable (approximately)?",
+            answers: ["300,000 km/s", "200,000 km/s", "100,000 km/s", "50,000 km/s"],
+            correct: 1,
+            explanation: "Light through fiber travels at about 200,000 km/s (roughly 2/3 the speed of light in vacuum). This means ~5 microseconds per km. New York to Chicago is ~1,000 km = ~5 milliseconds one way.",
+            category: "Physics of Trading"
+        },
+        {
+            q: "What is a 'matching engine'?",
+            answers: ["An algorithm that pairs buy/sell orders at an exchange", "A tool for matching traders to teams", "A database for trade records", "A system for pattern recognition"],
+            correct: 0,
+            explanation: "The matching engine is the core of an exchange — it receives orders and matches buyers with sellers based on price-time priority (usually). It determines who gets filled and at what price.",
+            category: "Exchange Technology"
+        },
+        {
+            q: "What advantage does 'multicast' market data have over 'unicast'?",
+            answers: ["It's more secure", "One transmission reaches all subscribers simultaneously, reducing latency differences", "It uses less bandwidth", "It's easier to implement"],
+            correct: 1,
+            explanation: "Multicast sends one copy of data to all subscribers at once, so everyone gets the same data at the same time. Unicast sends separate copies to each subscriber, creating unequal delivery times.",
+            category: "Market Data"
+        }
+    ],
+
+    // LEVEL 3: STRATEGY DESK — Game Theory
+    3: [
+        {
+            q: "In game theory, what is a 'Nash Equilibrium'?",
+            answers: ["The best possible outcome for all players", "A state where no player can improve by unilaterally changing strategy", "When all players have the same score", "The first move advantage"],
+            correct: 1,
+            explanation: "A Nash Equilibrium is where each player's strategy is optimal given everyone else's strategy. No one can do better by changing only their own strategy. SIG uses this thinking in competitive markets.",
+            category: "Game Theory"
+        },
+        {
+            q: "In the Prisoner's Dilemma, the dominant strategy for each player is to:",
+            answers: ["Cooperate", "Defect", "Randomize", "Wait and see"],
+            correct: 1,
+            explanation: "In a single-round Prisoner's Dilemma, defection is the dominant strategy — it gives a better payoff regardless of what the other player does. But in repeated games, cooperation (tit-for-tat) can emerge.",
+            category: "Game Theory"
+        },
+        {
+            q: "What is 'expected value' (EV) in decision making?",
+            answers: ["The most likely outcome", "The probability-weighted average of all possible outcomes", "The maximum possible profit", "The minimum possible loss"],
+            correct: 1,
+            explanation: "EV = Σ(probability × outcome). SIG lives by EV thinking. If a bet wins $10 with 60% probability and loses $8 with 40%, EV = 0.6×10 + 0.4×(-8) = +$2.80. Positive EV bets compound over time.",
+            category: "Expected Value"
+        },
+        {
+            q: "A coin flip pays $20 on heads and costs $10 on tails. The expected value is:",
+            answers: ["$20", "$10", "$5", "$15"],
+            correct: 2,
+            explanation: "EV = 0.5 × $20 + 0.5 × (-$10) = $10 - $5 = $5. This is a positive EV bet. At SIG, you'd take this bet every single time — in the long run, you'll make $5 per flip on average.",
+            category: "Expected Value"
+        },
+        {
+            q: "In poker (and trading), what is 'pot odds'?",
+            answers: ["The chance of winning any given hand", "The ratio of the potential reward to the cost of the bet", "The probability of getting a good starting hand", "The size of the biggest pot ever"],
+            correct: 1,
+            explanation: "Pot odds compare the size of the bet you must make vs the pot you could win. If the pot is $100 and you need to call $20, your pot odds are 5:1. SIG teaches poker to new traders for exactly this reason.",
+            category: "Poker & Trading"
+        },
+        {
+            q: "What does 'risk of ruin' mean?",
+            answers: ["The worst trade you've ever made", "The probability of losing your entire bankroll", "When the market crashes", "The cost of hedging"],
+            correct: 1,
+            explanation: "Risk of ruin is the probability of losing everything. Even with a positive EV strategy, bad position sizing can lead to ruin. This is why Kelly Criterion and bankroll management matter.",
+            category: "Risk Management"
+        },
+        {
+            q: "The Kelly Criterion helps you determine:",
+            answers: ["Which stocks to buy", "The optimal bet size given your edge and odds", "When to exit a trade", "The best time of day to trade"],
+            correct: 1,
+            explanation: "Kelly = edge/odds. If you have a 60% win rate on even-money bets, Kelly says bet 20% of your bankroll (0.60-0.40=0.20). It maximizes long-term growth while managing ruin risk.",
+            category: "Risk Management"
+        },
+        {
+            q: "In game theory, what is a 'zero-sum game'?",
+            answers: ["Everyone loses", "One player's gain is exactly another's loss", "The total payoff is always zero for everyone", "No one can win"],
+            correct: 1,
+            explanation: "In a zero-sum game, the total gains and losses sum to zero. Poker and many short-term trading scenarios are approximately zero-sum. Understanding this shapes how you think about competitive advantage.",
+            category: "Game Theory"
+        },
+        {
+            q: "What is 'Bayesian updating' in decision making?",
+            answers: ["Ignoring new information", "Revising probabilities as new evidence arrives", "Always trusting your first estimate", "Using historical data only"],
+            correct: 1,
+            explanation: "Bayesian updating means adjusting your beliefs based on new evidence: P(A|B) = P(B|A)×P(A)/P(B). In trading, you constantly update your view as new data arrives. SIG trains this thinking rigorously.",
+            category: "Decision Science"
+        },
+        {
+            q: "You're offered: A) 100% chance of $50, or B) 50% chance of $120. A risk-neutral person would:",
+            answers: ["Always choose A", "Always choose B", "Be indifferent", "It depends on their mood"],
+            correct: 1,
+            explanation: "EV(A) = $50. EV(B) = 0.5 × $120 = $60. A risk-neutral person maximizes EV, so they pick B. Most people are risk-averse and prefer the certainty of A. Understanding your own risk preferences matters.",
+            category: "Expected Value"
+        },
+        {
+            q: "What is 'information asymmetry' in markets?",
+            answers: ["When data feeds have different speeds", "When one party has more or better information than another", "When markets are closed", "When two assets have different prices"],
+            correct: 1,
+            explanation: "Information asymmetry is when one side of a trade knows something the other doesn't. Market makers face 'adverse selection' — informed traders may know something about value that the market maker doesn't.",
+            category: "Market Theory"
+        },
+        {
+            q: "What is the 'winner's curse' in auctions?",
+            answers: ["The best bidder always loses", "The winner tends to overpay because winning implies everyone else valued it lower", "Auctions are always unfair", "The winner has to pay twice"],
+            correct: 1,
+            explanation: "If you won an auction, you bid higher than everyone else — which should make you wonder if you overvalued the item. Correcting for winner's curse is important in trading and market making.",
+            category: "Game Theory"
+        },
+        {
+            q: "In decision theory, a 'dominant strategy' is one that:",
+            answers: ["Works sometimes", "Gives the best outcome regardless of what others do", "Requires coordination with others", "Only works in zero-sum games"],
+            correct: 1,
+            explanation: "A dominant strategy is optimal no matter what anyone else does. If you have one, always play it. In most interesting games (like trading), there's no dominant strategy — you must think about what others are doing.",
+            category: "Game Theory"
+        },
+        {
+            q: "What is 'tilt' in poker, and how does it apply to trading?",
+            answers: ["A strategy for winning", "Emotional decision-making after losses that leads to worse decisions", "Tilting your screen for better viewing", "A type of poker hand"],
+            correct: 1,
+            explanation: "Tilt = making emotional rather than rational decisions, usually after losses. In trading, this leads to revenge trading, oversizing positions, and abandoning your strategy. SIG's culture emphasizes emotional discipline.",
+            category: "Poker & Trading"
+        },
+        {
+            q: "You roll a fair 6-sided die. You win $X where X is the number shown. How much would you pay to play?",
+            answers: ["$3.00", "$3.50", "$4.00", "$2.50"],
+            correct: 1,
+            explanation: "EV = (1+2+3+4+5+6)/6 = 21/6 = $3.50. You should pay up to $3.50 to play. Anything less and you have a positive expected value. This type of quick EV calculation is tested heavily in SIG interviews.",
+            category: "Expected Value"
+        }
+    ],
+
+    // LEVEL 4: THE FLOOR — Cross-Team & SIG Culture
+    4: [
+        {
+            q: "SIG was founded by friends who shared a background in:",
+            answers: ["Investment banking", "Poker and quantitative trading on the Philadelphia Stock Exchange", "Silicon Valley tech startups", "Academic economics"],
+            correct: 1,
+            explanation: "SIG's founders met in college and traded independently on the Philadelphia Stock Exchange floor. They combined poker skills with quantitative methods. This poker+math DNA still defines SIG's culture.",
+            category: "SIG History"
+        },
+        {
+            q: "SIG uses poker to teach new traders primarily about:",
+            answers: ["Bluffing clients", "Decision making under uncertainty and expected value", "Card counting", "Social skills"],
+            correct: 1,
+            explanation: "Poker teaches EV thinking, risk management, reading opponents, and handling imperfect information — all directly applicable to trading. SIG's Bill Chen even co-authored 'The Mathematics of Poker.'",
+            category: "SIG Culture"
+        },
+        {
+            q: "In cross-functional teams, the biggest risk of 'silo thinking' is:",
+            answers: ["Teams become too specialized", "Teams miss opportunities that require combining different perspectives", "People don't socialize enough", "It costs too much money"],
+            correct: 1,
+            explanation: "When teams only see their piece of the puzzle, they miss the big picture. At SIG, traders, technologists, and quantitative researchers work closely together because the best solutions emerge from diverse perspectives.",
+            category: "Teamwork"
+        },
+        {
+            q: "SIG has employees who are World Series of Poker Bracelet winners. One of them co-authored:",
+            answers: ["The Intelligent Investor", "The Mathematics of Poker", "Flash Boys", "A Random Walk Down Wall Street"],
+            correct: 1,
+            explanation: "Bill Chen and Jerrod Ankenman, both at SIG, co-authored 'The Mathematics of Poker.' It's a leading introduction to quantitative techniques and game theory applied to poker — and by extension, trading.",
+            category: "SIG Culture"
+        },
+        {
+            q: "Which of these games does SIG NOT specifically mention as part of their culture?",
+            answers: ["Magic: The Gathering", "Chess", "Fortnite", "Wizard (card game)"],
+            correct: 2,
+            explanation: "SIG highlights poker, chess, esports (strategy-focused), Wizard, Magic: The Gathering, and strategic board games like Catan and Dominion. They value games that build decision-making and strategic thinking.",
+            category: "SIG Culture"
+        },
+        {
+            q: "When working across specialized teams, the most important communication skill is:",
+            answers: ["Using lots of technical jargon", "Translating complex ideas into terms others can understand", "Sending long emails", "Always deferring to the senior person"],
+            correct: 1,
+            explanation: "At firms like SIG, traders must understand tech constraints, and engineers must understand trading needs. The ability to bridge domains — to explain your expertise accessibly — is invaluable.",
+            category: "Cross-Team Work"
+        },
+        {
+            q: "SIG's approach to decision making emphasizes:",
+            answers: ["Going with gut feelings", "A rigorous, analytical approach with practice and reflection", "Following what competitors do", "Making decisions as fast as possible"],
+            correct: 1,
+            explanation: "SIG states: 'We take a rigorous and analytical approach to decision making. Becoming a good decision maker requires reflection and practice.' They provide resources and opportunities to develop this skill.",
+            category: "SIG Values"
+        },
+        {
+            q: "What does SIG believe about teamwork vs individual genius?",
+            answers: ["Individual genius is more important", "Smart people working together always beat the lone genius", "Teams slow things down", "Only leaders need to be smart"],
+            correct: 1,
+            explanation: "SIG's value: 'We believe that smart people working together always come up with a better solution than the lone genius.' Collaboration isn't optional at SIG — it's core to how they win.",
+            category: "SIG Values"
+        },
+        {
+            q: "SIG operates on how many global exchanges?",
+            answers: ["About 20", "About 50", "More than 100", "About 10"],
+            correct: 2,
+            explanation: "SIG trades on more than 100 global exchanges, making them one of the most geographically diversified trading firms. This requires coordinating technology, risk, and trading across time zones and regulatory regimes.",
+            category: "SIG Operations"
+        },
+        {
+            q: "In a high-pressure trading environment, the MOST valuable personal trait is:",
+            answers: ["Aggression", "Emotional discipline under uncertainty", "Speed at all costs", "Never admitting mistakes"],
+            correct: 1,
+            explanation: "Markets are uncertain and stressful. The ability to stay calm, think clearly, and make rational decisions under pressure separates great traders from the rest. This is why SIG values poker training.",
+            category: "Trading Mindset"
+        },
+        {
+            q: "SIG's head of trading in Sydney is also a professional player of:",
+            answers: ["Poker", "Chess", "Magic: The Gathering", "Esports"],
+            correct: 2,
+            explanation: "SIG's head of trading in Sydney is a professional Magic: The Gathering player. Magic requires decision making with imperfect information, observation, and strategizing — all core trading skills.",
+            category: "SIG Culture"
+        },
+        {
+            q: "When presenting a trading idea to a cross-functional team, you should:",
+            answers: ["Only talk about potential profits", "Present the idea with its risks, assumptions, and how different teams need to contribute", "Let the quants figure out the details", "Avoid mentioning any downsides"],
+            correct: 1,
+            explanation: "Good presentations are honest about risks and assumptions. Cross-functional success requires clarity about what each team contributes and what could go wrong. Intellectual honesty is a SIG core value.",
+            category: "Cross-Team Work"
+        },
+        {
+            q: "SIG's culture encourages employees to:",
+            answers: ["Follow instructions without questioning", "Ask questions and question assumptions to help each other grow", "Work independently and avoid meetings", "Only focus on their own role"],
+            correct: 1,
+            explanation: "SIG fosters 'a culture of collaboration that encourages every employee to feel welcome and comfortable. We ask questions and question our assumptions to help each other grow.'",
+            category: "SIG Values"
+        },
+        {
+            q: "Which board game, popular at SIG, requires negotiation, resource management, and strategic trading?",
+            answers: ["Monopoly", "Risk", "Catan", "Scrabble"],
+            correct: 2,
+            explanation: "Settlers of Catan requires trading resources with opponents, evaluating probability (dice rolls), and strategic positioning. These map directly to trading skills. SIG lists it among their favorite games.",
+            category: "SIG Culture"
+        },
+        {
+            q: "The concept of 'growth mindset' at SIG means:",
+            answers: ["Always trying to grow the company", "Constantly learning and challenging yourself to improve", "Growing your salary", "Expanding to new offices"],
+            correct: 1,
+            explanation: "SIG values a growth mindset: 'We are constantly learning and challenging ourselves to grow. Our commitment to development and hard work drives our success.' This applies to both skills and personal development.",
+            category: "SIG Values"
+        }
+    ],
+
+    // LEVEL 5: BOSS ROUND — Mixed, Harder, Timed
+    5: [
+        {
+            q: "You're a market maker quoting AAPL options. Suddenly you see a huge buy order. What's your first concern?",
+            answers: ["Celebrate the volume", "Adverse selection — does this buyer know something you don't?", "Set a new record", "Nothing, just fill the order"],
+            correct: 1,
+            explanation: "Large aggressive orders may come from informed traders. As a market maker, adverse selection risk is your biggest concern. You need to assess whether to widen your spread, reduce size, or hedge immediately.",
+            category: "Market Making"
+        },
+        {
+            q: "A fair coin is flipped. Heads: you win $200. Tails: you lose $100. You have $500. Kelly says bet:",
+            answers: ["$500", "$250", "$125", "$75"],
+            correct: 2,
+            explanation: "Kelly fraction = (bp - q)/b where b=2 (win/loss ratio), p=0.5, q=0.5. Kelly = (2×0.5 - 0.5)/2 = 0.25. Bet 25% of $500 = $125. Kelly maximizes long-term growth while managing ruin risk.",
+            category: "Risk Management"
+        },
+        {
+            q: "Your trading system latency suddenly doubles. The MOST likely cause to check first is:",
+            answers: ["Solar flares", "A deployment changed the hot path code or introduced garbage collection pauses", "The exchange moved", "Your desk was moved farther from the router"],
+            correct: 1,
+            explanation: "In practice, latency regressions are usually caused by code changes, new dependencies in the critical path, or GC pauses from memory allocation changes. Good firms have automated latency regression testing.",
+            category: "Trading Technology"
+        },
+        {
+            q: "You hold a delta-neutral options position with high positive gamma. The stock gaps down 10%. You likely:",
+            answers: ["Lost a lot of money", "Made money from the large move", "Broke even", "Need to close all positions immediately"],
+            correct: 1,
+            explanation: "Positive gamma means you benefit from large moves in either direction. As the stock dropped, your position became naturally short (negative delta), profiting from the decline. Then you rebalance.",
+            category: "Options + Trading"
+        },
+        {
+            q: "In a 3-player game, players simultaneously choose 1, 2, or 3. If all choose differently, the lowest number wins $3. If any match, nobody wins. What's the Nash Equilibrium?",
+            answers: ["Everyone picks 1", "Everyone picks randomly (⅓ each)", "There is no pure strategy Nash Equilibrium", "Everyone picks 3"],
+            correct: 2,
+            explanation: "In this game, any pure strategy can be exploited. The Nash Equilibrium is a mixed strategy where each player randomizes. This is a classic SIG-style interview question testing game theory intuition.",
+            category: "Game Theory"
+        },
+        {
+            q: "Implied volatility for 1-week options is 40% while 1-month options are at 25%. This is called:",
+            answers: ["Volatility smile", "Volatility skew", "Term structure inversion (backwardation)", "Normal contango"],
+            correct: 2,
+            explanation: "When short-term IV exceeds long-term IV, the volatility term structure is inverted (backwardated). This usually signals an expected near-term event (earnings, Fed decision). Normally, longer-dated options have higher IV.",
+            category: "Volatility"
+        },
+        {
+            q: "You're designing a trading system. Which is MORE important: average latency or tail latency (99th percentile)?",
+            answers: ["Average latency", "Tail latency (99th percentile)", "They're equally important", "Neither matters much"],
+            correct: 1,
+            explanation: "Tail latency matters more because those are the times you're slowest — and in competitive markets, being slow at the wrong moment means losing money. A system with low average but high tail latency is unreliable.",
+            category: "System Design"
+        },
+        {
+            q: "You have three dice. You can look at one and decide whether to keep it or move to the next (no going back). You want the highest number. Optimal strategy for the first die?",
+            answers: ["Keep 1-6", "Keep 5-6 only", "Keep 6 only", "Keep 4-5-6"],
+            correct: 1,
+            explanation: "This is an optimal stopping problem. With 3 dice: keep first die if 5 or 6. With 2 remaining: keep if 4+. EV analysis shows this threshold strategy maximizes expected value. SIG loves these problems.",
+            category: "Expected Value"
+        },
+        {
+            q: "What is 'pin risk' in options?",
+            answers: ["The risk of a pin in your server hardware", "The risk that the stock closes right at the strike price at expiration", "The risk of being assigned early", "The risk of losing your trading pin"],
+            correct: 1,
+            explanation: "Pin risk occurs when the stock price is very close to a strike at expiration. You don't know if your options will be exercised or not, creating uncertainty in your position. This requires careful management.",
+            category: "Options"
+        },
+        {
+            q: "In repeated games, the strategy 'tit-for-tat' means:",
+            answers: ["Always defect", "Start by cooperating, then copy your opponent's last move", "Always cooperate", "Alternate between cooperating and defecting"],
+            correct: 1,
+            explanation: "Tit-for-tat: cooperate first, then mirror the opponent. It's simple, retaliatory, forgiving, and clear. In Axelrod's famous tournament, it outperformed all other strategies in repeated Prisoner's Dilemma.",
+            category: "Game Theory"
+        },
+        {
+            q: "A market maker's inventory risk refers to:",
+            answers: ["Running out of office supplies", "The risk from holding a position that may move against you before you can offload it", "The cost of upgrading servers", "The risk of hiring too many traders"],
+            correct: 1,
+            explanation: "Market makers continuously accumulate positions from providing liquidity. If they accumulate too much of one side, a price move can cause significant losses. Inventory management is a core skill.",
+            category: "Market Making"
+        },
+        {
+            q: "You can bet on a biased coin (60% heads). You start with $100 and want to reach $200. Should you make one big bet or many small bets?",
+            answers: ["One big bet — get it over with", "Many small bets — let your edge compound", "It doesn't matter", "Bet everything on the first flip"],
+            correct: 1,
+            explanation: "With a positive edge (60%), making many small bets lets the law of large numbers work in your favor. Your edge compounds and risk of ruin decreases. This is a fundamental principle in both gambling and trading.",
+            category: "Risk Management"
+        },
+        {
+            q: "The 'Greeks' are second-order at best — real options risk management also requires monitoring:",
+            answers: ["Only Delta and Theta", "Higher-order risks, correlation, and model error", "Only what the model says", "Just the P&L number"],
+            correct: 1,
+            explanation: "Real risk management goes beyond Greeks: model risk (your model could be wrong), correlation risk (positions you thought were independent aren't), liquidity risk, and operational risk. Models are simplifications of reality.",
+            category: "Risk Management"
+        },
+        {
+            q: "In a SIG interview, you're asked a probability question you can't solve. The best approach is:",
+            answers: ["Guess and move on", "Explain your thought process and work through it step by step", "Say 'I don't know'", "Change the subject"],
+            correct: 1,
+            explanation: "SIG (and all trading firms) care more about how you think than whether you get the exact answer. Show your reasoning, break the problem down, identify what you know and don't know. Process > answer.",
+            category: "Interview Skills"
+        },
+        {
+            q: "What is 'convergence trading'?",
+            answers: ["When all traders agree on a price", "Betting that mispricings between related securities will correct over time", "Trading only at market close", "When markets crash together"],
+            correct: 1,
+            explanation: "Convergence trading exploits mispricings between related instruments (e.g., an ETF and its underlying stocks). You go long the cheap one and short the expensive one, profiting when prices converge. This is a core quant strategy.",
+            category: "Trading Strategies"
+        }
+    ]
+};
+
+const LEVEL_NAMES = {
+    1: { name: "Options Desk", icon: "📊", desc: "Master the fundamentals of options trading. Calls, puts, Greeks, and pricing models." },
+    2: { name: "Tech Desk", icon: "⚡", desc: "High-frequency trading, low-latency systems, and the technology that powers modern markets." },
+    3: { name: "Strategy Desk", icon: "🎯", desc: "Game theory, expected value, poker thinking, and decision science under uncertainty." },
+    4: { name: "The Floor", icon: "🏢", desc: "Cross-team dynamics, SIG culture, and life at a world-class trading firm." },
+    5: { name: "Boss Round", icon: "👔", desc: "Mixed questions. Harder. Faster. Prove you belong at the partner level." }
+};
+
+const RANKS = [
+    { min: 0, title: "Intern", emoji: "📋" },
+    { min: 50000, title: "Analyst", emoji: "📈" },
+    { min: 150000, title: "Trader", emoji: "💹" },
+    { min: 350000, title: "VP", emoji: "🏆" },
+    { min: 600000, title: "Partner", emoji: "👑" }
+];
+
+// ========== GAME STATE ==========
+let state = {
+    playerName: '',
+    portfolio: 1000000,
+    startPortfolio: 1000000,
+    lives: 3,
+    score: 0,
+    level: 1,
+    questionIndex: 0,
+    streak: 0,
+    maxStreak: 0,
+    wrongStreak: 0,
+    correct: 0,
+    total: 0,
+    startTime: 0,
+    timerInterval: null,
+    timeLeft: 30,
+    questionsPerLevel: 8,
+    currentQuestions: [],
+    gameActive: false
+};
+
+// ========== TICKER ==========
+function initTicker() {
+    const symbols = [
+        { s: "AAPL", p: 247.63, c: 2.14 }, { s: "MSFT", p: 432.11, c: -1.87 },
+        { s: "GOOGL", p: 178.92, c: 3.45 }, { s: "AMZN", p: 198.67, c: -0.92 },
+        { s: "NVDA", p: 892.33, c: 15.67 }, { s: "META", p: 512.44, c: 4.23 },
+        { s: "TSLA", p: 178.91, c: -5.34 }, { s: "JPM", p: 198.76, c: 1.11 },
+        { s: "SPY", p: 527.84, c: 2.31 }, { s: "QQQ", p: 448.92, c: 3.87 },
+        { s: "VIX", p: 14.32, c: -0.89 }, { s: "BTC", p: 67432, c: 1234 },
+        { s: "GS", p: 467.23, c: -2.45 }, { s: "BAC", p: 38.92, c: 0.34 }
+    ];
+    let html = '';
+    for (let i = 0; i < 2; i++) {
+        symbols.forEach(s => {
+            const up = s.c >= 0;
+            html += `<span class="ticker-symbol">${s.s}</span> <span class="${up?'ticker-up':'ticker-down'}">${s.p.toLocaleString('en-US', {minimumFractionDigits:2})} ${up?'▲':'▼'}${Math.abs(s.c).toFixed(2)}</span>   `;
+        });
+    }
+    document.getElementById('ticker').innerHTML = html;
+}
+
+// ========== AUDIO (Web Audio API) ==========
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx;
+function getAudio() {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    return audioCtx;
+}
+function playSound(type) {
+    try {
+        const ctx = getAudio();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (type === 'correct') {
+            osc.frequency.setValueAtTime(523, ctx.currentTime);
+            osc.frequency.setValueAtTime(659, ctx.currentTime + 0.1);
+            osc.frequency.setValueAtTime(784, ctx.currentTime + 0.2);
+            gain.gain.setValueAtTime(0.15, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+            osc.start(ctx.currentTime);
+            osc.stop(ctx.currentTime + 0.4);
+        } else if (type === 'wrong') {
+            osc.frequency.setValueAtTime(200, ctx.currentTime);
+            osc.frequency.setValueAtTime(150, ctx.currentTime + 0.15);
+            osc.type = 'sawtooth';
+            gain.gain.setValueAtTime(0.15, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+            osc.start(ctx.currentTime);
+            osc.stop(ctx.currentTime + 0.4);
+        } else if (type === 'levelup') {
+            [523, 659, 784, 1047].forEach((f, i) => {
+                const o = ctx.createOscillator();
+                const g = ctx.createGain();
+                o.connect(g); g.connect(ctx.destination);
+                o.frequency.value = f;
+                g.gain.setValueAtTime(0.12, ctx.currentTime + i*0.15);
+                g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + i*0.15 + 0.3);
+                o.start(ctx.currentTime + i*0.15);
+                o.stop(ctx.currentTime + i*0.15 + 0.3);
+            });
+        } else if (type === 'death') {
+            [400, 350, 300, 200, 150].forEach((f, i) => {
+                const o = ctx.createOscillator();
+                const g = ctx.createGain();
+                o.connect(g); g.connect(ctx.destination);
+                o.type = 'sawtooth';
+                o.frequency.value = f;
+                g.gain.setValueAtTime(0.12, ctx.currentTime + i*0.2);
+                g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + i*0.2 + 0.3);
+                o.start(ctx.currentTime + i*0.2);
+                o.stop(ctx.currentTime + i*0.2 + 0.3);
+            });
+        } else if (type === 'tick') {
+            osc.frequency.value = 800;
+            osc.type = 'sine';
+            gain.gain.setValueAtTime(0.05, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.05);
+            osc.start(ctx.currentTime);
+            osc.stop(ctx.currentTime + 0.05);
+        }
+    } catch(e) {}
+}
+
+// ========== GAME FUNCTIONS ==========
+function startGame() {
+    const name = document.getElementById('player-name').value.trim();
+    if (!name) {
+        document.getElementById('player-name').style.borderColor = 'var(--red)';
+        return;
+    }
+    state.playerName = name;
+    state.portfolio = 1000000;
+    state.lives = 3;
+    state.score = 0;
+    state.level = 1;
+    state.questionIndex = 0;
+    state.streak = 0;
+    state.maxStreak = 0;
+    state.wrongStreak = 0;
+    state.correct = 0;
+    state.total = 0;
+    state.startTime = Date.now();
+    state.gameActive = true;
+    showScreen('game-screen');
+    showLevelIntro();
+}
+
+function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function updateHUD() {
+    document.getElementById('hud-portfolio').textContent = '$' + state.portfolio.toLocaleString();
+    document.getElementById('hud-lives').textContent = '❤️'.repeat(state.lives) + '🖤'.repeat(3 - state.lives);
+    document.getElementById('hud-streak').textContent = '🔥 ' + state.streak + (state.streak >= 3 ? ' (' + getMultiplier() + 'x)' : '');
+    document.getElementById('hud-rank').textContent = getRank().emoji + ' ' + getRank().title;
+    document.getElementById('hud-level').textContent = state.level + '/5';
+
+    const pct = (state.portfolio / state.startPortfolio) * 100;
+    const bar = document.getElementById('portfolio-bar');
+    bar.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    bar.style.background = pct > 50 ? 'var(--green)' : pct > 25 ? 'var(--gold)' : 'var(--red)';
+
+    if (state.portfolio < state.startPortfolio * 0.25) {
+        document.getElementById('hud-portfolio').style.color = 'var(--red)';
+    } else {
+        document.getElementById('hud-portfolio').style.color = 'var(--green)';
+    }
+}
+
+function getRank() {
+    let rank = RANKS[0];
+    for (const r of RANKS) {
+        if (state.score >= r.min) rank = r;
+    }
+    return rank;
+}
+
+function getMultiplier() {
+    if (state.streak >= 7) return 4;
+    if (state.streak >= 5) return 3;
+    if (state.streak >= 3) return 2;
+    return 1;
+}
+
+function shuffleArray(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
+function showLevelIntro() {
+    const info = LEVEL_NAMES[state.level];
+    state.currentQuestions = shuffleArray(QUESTIONS[state.level]).slice(0, state.questionsPerLevel);
+    state.questionIndex = 0;
+    updateHUD();
+
+    document.getElementById('game-main').innerHTML = `
+        <div class="level-intro">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">${info.icon}</div>
+            <h2>DESK ${state.level}</h2>
+            <div class="desk-name">${info.name}</div>
+            <p>${info.desc}</p>
+            <button class="start-btn" onclick="showQuestion()">Enter the ${info.name} →</button>
+        </div>
+    `;
+    playSound('levelup');
+}
+
+function showQuestion() {
+    if (state.questionIndex >= state.currentQuestions.length) {
+        nextLevel();
+        return;
+    }
+
+    const q = state.currentQuestions[state.questionIndex];
+    state.timeLeft = state.level === 5 ? 20 : 30;
+    updateHUD();
+
+    // Shuffle answer order but track correct
+    const answerOrder = [0, 1, 2, 3];
+    for (let i = 3; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [answerOrder[i], answerOrder[j]] = [answerOrder[j], answerOrder[i]];
+    }
+
+    let answersHTML = '';
+    answerOrder.forEach((origIdx, displayIdx) => {
+        answersHTML += `<button class="answer-btn" data-orig="${origIdx}" onclick="selectAnswer(${origIdx}, this)">${q.answers[origIdx]}</button>`;
+    });
+
+    document.getElementById('game-main').innerHTML = `
+        <div class="question-card">
+            <div class="question-category">${q.category}</div>
+            <div class="question-number">Question ${state.questionIndex + 1}/${state.currentQuestions.length} · Desk ${state.level}/5</div>
+            <div class="question-text">${q.q}</div>
+            ${q.context ? `<div class="question-context">${q.context}</div>` : ''}
+            <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+            <div class="answers-grid" id="answers-grid">${answersHTML}</div>
+            <div id="feedback-area"></div>
+        </div>
+    `;
+
+    startTimer();
+}
+
+function startTimer() {
+    clearInterval(state.timerInterval);
+    const total = state.timeLeft;
+    const fill = document.getElementById('timer-fill');
+    const hudTimer = document.getElementById('hud-timer');
+
+    state.timerInterval = setInterval(() => {
+        state.timeLeft -= 0.1;
+        if (fill) {
+            const pct = (state.timeLeft / total) * 100;
+            fill.style.width = pct + '%';
+            fill.className = 'timer-fill' + (pct < 20 ? ' danger' : pct < 40 ? ' warning' : '');
+        }
+        hudTimer.textContent = '⏱ ' + Math.ceil(state.timeLeft) + 's';
+
+        if (state.timeLeft <= 5 && state.timeLeft > 0 && Math.floor(state.timeLeft * 10) % 10 === 0) {
+            playSound('tick');
+        }
+
+        if (state.timeLeft <= 0) {
+            clearInterval(state.timerInterval);
+            timeUp();
+        }
+    }, 100);
+}
+
+function timeUp() {
+    const q = state.currentQuestions[state.questionIndex];
+    handleWrong(q, null);
+}
+
+function selectAnswer(origIdx, btn) {
+    clearInterval(state.timerInterval);
+    const q = state.currentQuestions[state.questionIndex];
+    const btns = document.querySelectorAll('.answer-btn');
+
+    btns.forEach(b => b.classList.add('disabled'));
+
+    if (origIdx === q.correct) {
+        btn.classList.add('correct');
+        handleCorrect(q);
+    } else {
+        btn.classList.add('wrong');
+        btns.forEach(b => {
+            if (parseInt(b.dataset.orig) === q.correct) b.classList.add('reveal-correct');
+        });
+        handleWrong(q, btn);
+    }
+}
+
+function handleCorrect(q) {
+    state.streak++;
+    state.wrongStreak = 0;
+    state.correct++;
+    state.total++;
+    if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+
+    const timeBonus = Math.floor(state.timeLeft * 100);
+    const mult = getMultiplier();
+    const basePoints = 10000;
+    const points = (basePoints + timeBonus) * mult;
+    const portfolioGain = Math.floor(points * 0.5);
+
+    state.score += points;
+    state.portfolio += portfolioGain;
+    updateHUD();
+    playSound('correct');
+    showPnL('+$' + portfolioGain.toLocaleString(), true);
+
+    document.getElementById('feedback-area').innerHTML = `
+        <div class="explanation-box">
+            <h4>✅ Correct! +${points.toLocaleString()} pts ${mult > 1 ? '('+mult+'x streak!)' : ''}</h4>
+            <p>${q.explanation}</p>
+        </div>
+        <button class="next-btn" onclick="nextQuestion()">Next Question →</button>
+    `;
+}
+
+function handleWrong(q, btn) {
+    state.streak = 0;
+    state.wrongStreak++;
+    state.lives--;
+    state.total++;
+
+    const loss = state.level === 5 ? 150000 : 100000;
+    state.portfolio -= loss;
+    if (state.portfolio < 0) state.portfolio = 0;
+    updateHUD();
+    playSound('wrong');
+    showPnL('-$' + loss.toLocaleString(), false);
+
+    document.body.classList.add('shake');
+    document.body.classList.add('red-flash');
+    setTimeout(() => {
+        document.body.classList.remove('shake');
+        document.body.classList.remove('red-flash');
+    }, 500);
+
+    const btns = document.querySelectorAll('.answer-btn');
+    btns.forEach(b => {
+        if (parseInt(b.dataset.orig) === q.correct) b.classList.add('reveal-correct');
+    });
+
+    // Check margin call (3 wrong in a row)
+    if (state.wrongStreak >= 3) {
+        showMarginCall();
+        return;
+    }
+
+    if (state.lives <= 0) {
+        setTimeout(() => gameOver(), 1500);
+        document.getElementById('feedback-area').innerHTML = `
+            <div class="explanation-box">
+                <h4>❌ Wrong! -$${loss.toLocaleString()}</h4>
+                <p>${q.explanation}</p>
+            </div>
+        `;
+        return;
+    }
+
+    document.getElementById('feedback-area').innerHTML = `
+        <div class="explanation-box">
+            <h4>❌ Wrong! -$${loss.toLocaleString()} ${state.wrongStreak >= 2 ? '⚠️ MARGIN WARNING: ' + state.wrongStreak + '/3' : ''}</h4>
+            <p>${q.explanation}</p>
+        </div>
+        <button class="next-btn" onclick="nextQuestion()">Next Question →</button>
+    `;
+}
+
+function showMarginCall() {
+    const overlay = document.createElement('div');
+    overlay.className = 'margin-call-overlay';
+    overlay.innerHTML = '<div class="margin-call-text">⚠️ MARGIN CALL ⚠️</div>';
+    document.body.appendChild(overlay);
+    playSound('death');
+
+    setTimeout(() => {
+        overlay.remove();
+        gameOver();
+    }, 2000);
+}
+
+function showPnL(text, profit) {
+    const popup = document.createElement('div');
+    popup.className = 'pnl-popup ' + (profit ? 'profit' : 'loss');
+    popup.textContent = text;
+    document.body.appendChild(popup);
+    setTimeout(() => popup.remove(), 1500);
+}
+
+function nextQuestion() {
+    state.questionIndex++;
+    showQuestion();
+}
+
+function nextLevel() {
+    state.level++;
+    if (state.level > 5) {
+        gameWin();
+        return;
+    }
+    showLevelIntro();
+}
+
+function gameOver() {
+    state.gameActive = false;
+    clearInterval(state.timerInterval);
+    playSound('death');
+    showScreen('gameover-screen');
+
+    const elapsed = Math.floor((Date.now() - state.startTime) / 1000);
+
+    document.getElementById('final-stats').innerHTML = `
+        <div class="final-stat"><div class="label">Final Score</div><div class="value" style="color:var(--green)">${state.score.toLocaleString()}</div></div>
+        <div class="final-stat"><div class="label">Portfolio</div><div class="value" style="color:var(--red)">$${state.portfolio.toLocaleString()}</div></div>
+        <div class="final-stat"><div class="label">Rank</div><div class="value" style="color:var(--cyan)">${getRank().emoji} ${getRank().title}</div></div>
+        <div class="final-stat"><div class="label">Accuracy</div><div class="value">${state.total ? Math.round(state.correct/state.total*100) : 0}%</div></div>
+        <div class="final-stat"><div class="label">Best Streak</div><div class="value" style="color:var(--gold)">🔥 ${state.maxStreak}</div></div>
+        <div class="final-stat"><div class="label">Time</div><div class="value">${Math.floor(elapsed/60)}m ${elapsed%60}s</div></div>
+    `;
+
+    saveScore(elapsed);
+    loadLeaderboard('leaderboard-go');
+}
+
+function gameWin() {
+    state.gameActive = false;
+    clearInterval(state.timerInterval);
+    playSound('levelup');
+    showScreen('win-screen');
+    spawnConfetti();
+
+    const elapsed = Math.floor((Date.now() - state.startTime) / 1000);
+    state.score += state.portfolio; // Bonus: remaining portfolio adds to score
+
+    document.getElementById('win-stats').innerHTML = `
+        <div class="final-stat"><div class="label">Final Score</div><div class="value" style="color:var(--gold)">${state.score.toLocaleString()}</div></div>
+        <div class="final-stat"><div class="label">Portfolio</div><div class="value" style="color:var(--green)">$${state.portfolio.toLocaleString()}</div></div>
+        <div class="final-stat"><div class="label">Rank</div><div class="value" style="color:var(--gold)">👑 Partner</div></div>
+        <div class="final-stat"><div class="label">Accuracy</div><div class="value">${state.total ? Math.round(state.correct/state.total*100) : 0}%</div></div>
+        <div class="final-stat"><div class="label">Best Streak</div><div class="value" style="color:var(--gold)">🔥 ${state.maxStreak}</div></div>
+        <div class="final-stat"><div class="label">Time</div><div class="value">${Math.floor(elapsed/60)}m ${elapsed%60}s</div></div>
+    `;
+
+    saveScore(elapsed);
+    loadLeaderboard('leaderboard-win');
+}
+
+function spawnConfetti() {
+    const colors = ['#00ff88', '#fbbf24', '#3b82f6', '#ff3366', '#22d3ee'];
+    for (let i = 0; i < 80; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti-piece';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.top = '-10px';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+        c.style.width = (Math.random() * 8 + 4) + 'px';
+        c.style.height = (Math.random() * 8 + 4) + 'px';
+        const duration = Math.random() * 2 + 2;
+        const delay = Math.random() * 2;
+        c.style.animation = `confettiFall ${duration}s ${delay}s ease forwards`;
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), (duration + delay) * 1000 + 100);
+    }
+    const style = document.createElement('style');
+    style.textContent = `@keyframes confettiFall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(${Math.random()*720}deg); opacity: 0; } }`;
+    document.head.appendChild(style);
+}
+
+function saveScore(elapsed) {
+    fetch('/api/save_score.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            player_name: state.playerName,
+            score: state.score,
+            level_reached: state.level > 5 ? 5 : state.level,
+            rank_title: getRank().title,
+            portfolio_value: state.portfolio,
+            questions_correct: state.correct,
+            questions_total: state.total,
+            max_streak: state.maxStreak,
+            time_played: elapsed
+        })
+    }).catch(e => console.log('Score save failed:', e));
+}
+
+function loadLeaderboard(containerId) {
+    fetch('/api/leaderboard.php?type=all')
+        .then(r => r.json())
+        .then(data => {
+            const container = document.getElementById(containerId);
+            if (!data.length) {
+                container.innerHTML = '<h3>Leaderboard</h3><p style="color:var(--dim);text-align:center">No scores yet. You\'re the first!</p>';
+                return;
+            }
+            let html = '<h3>🏆 Top Traders</h3>';
+            data.slice(0, 10).forEach((entry, i) => {
+                const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i+1);
+                html += `<div class="lb-entry"><span class="lb-rank">${medal}</span><span class="lb-name">${entry.player_name}</span><span class="lb-score">${parseInt(entry.score).toLocaleString()}</span></div>`;
+            });
+            container.innerHTML = html;
+        }).catch(() => {});
+}
+
+function resetGame() {
+    showScreen('start-screen');
+    document.getElementById('player-name').value = state.playerName;
+}
+
+// Enter key to start
+document.getElementById('player-name').addEventListener('keyup', (e) => {
+    if (e.key === 'Enter') startGame();
+});
+
+// Init
+initTicker();
+</script>
+</body>
+</html>
